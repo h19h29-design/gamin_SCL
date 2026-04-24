@@ -1,0 +1,48 @@
+# Garmin SCL 작업 로그
+
+- 작업일시: 2026-04-24 20:08:25 +09:00
+- 브랜치: codex/garmin-scl-mvp
+- 목표: Garmin Connect IQ 기반 1차 출시 MVP 구조와 mock 검증 하네스 구축
+- 이번에 바꾼 것:
+  - 빈 저장소에서 Connect IQ datafield 스캐폴드 작성
+  - Edge 540/840/1040/1050/550/850 지원 manifest 초안 작성
+  - 지도 모드, 특정인 거리 모드, 표시 끔 렌더러 추가
+  - 설정 저장 모델, mock 그룹 위치 클라이언트, 거리/방위각 계산 유틸 추가
+  - 정상/empty/timeout/no GPS/no target fixture 추가
+  - PowerShell 하네스와 정적/fixture/시나리오 검증 스크립트 추가
+  - README, ROADMAP, CHANGELOG, docs, 릴리스 노트 작성
+- 주요 파일:
+  - README.md
+  - CHANGELOG.md
+  - ROADMAP.md
+  - TEST_RESULTS.md
+  - manifest.xml
+  - monkey.jungle
+  - source/SclDataFieldView.mc
+  - source/modes/MapModeRenderer.mc
+  - source/modes/TargetDistanceRenderer.mc
+  - scripts/run-harness.ps1
+  - docs/architecture.md
+  - docs/testing.md
+- 테스트 결과:
+  - `.\scripts\run-harness.ps1` 통과
+  - `.\scripts\run-harness.ps1 -Repeat 2` 통과
+  - Garmin Connect IQ SDK가 현재 환경에서 확인되지 않아 `monkeyc` 빌드는 미실행
+- 문제/리스크:
+  - 현재 세션에서 `D:` 드라이브가 없어 `D:\My_Digital_Brain\04_Inbox` 직접 기록은 실패
+  - Obsidian CLI가 현재 PATH에서 확인되지 않음
+  - 실제 SDK 빌드에서 manifest/resource 문법 보정 필요 가능
+  - launcher icon은 MVP placeholder
+  - 실제 phone bridge/backend는 mock 단계
+  - Device Simulator 수동 검증 미실행
+- 다음 할 일:
+  - `D:` 드라이브가 연결된 환경에서 이 파일을 `D:\My_Digital_Brain\04_Inbox`로 복사
+  - Connect IQ SDK 설치 환경에서 edge840 빌드 검증
+  - Device Simulator로 지도/거리 모드 화면 확인
+  - 설정 persistence 실제 동작 확인
+  - 실제 backend API와 phone bridge adapter 설계 구체화
+  - 2차 출시용 Edge 530/830/1030/130 계열 조사
+- 버전/배포 메모:
+  - 현재 목표 버전: 0.2.0-alpha
+  - 릴리스 노트 초안: release-notes/v0.2.0-alpha.md
+  - 운영 배포 자동화와 Connect IQ Store 제출은 이번 범위 제외

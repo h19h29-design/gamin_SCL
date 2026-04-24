@@ -1,0 +1,88 @@
+# Garmin SCL
+
+Garmin SCL은 로드자전거 라이딩 중 Garmin Edge 기기 안에서 동료 라이더의 위치와 특정 대상과의 거리 차이를 확인하기 위한 Connect IQ 데이터필드 MVP입니다.
+
+핵심 전제는 Edge 기기끼리 직접 통신하지 않는 것입니다. Garmin 기기는 내 위치와 화면 표시를 담당하고, 그룹 위치 동기화는 휴대폰/서버 경유 구조로 분리합니다. 현재 저장소는 실제 서버 없이 mock fixture와 PowerShell 하네스로 기본 흐름을 재현하는 단계입니다.
+
+## 1차 출시 범위
+
+- 지원 대상: Edge 540, Edge 840, Edge 1040, Edge 1050, Edge 550, Edge 850
+- 지도 모드: 내 위치 중심의 상대 위치 미니맵과 친구 마커 표시
+- 특정인 거리 모드: 선택한 1명과의 거리, 앞/뒤 여부, 추정 도달 시간 구조 표시
+- 설정: 표시 모드, 친구 표시, 비교 대상, 갱신 옵션
+- 오류 처리: no GPS, no phone, timeout, empty riders, no target, stale rider
+- 검증: mock fixture 기반 정상 흐름 1개와 실패/저하 흐름 3개 이상
+
+## 제외 범위
+
+- Edge 530/830/1030/130 계열 최적화
+- 구형 기기 전용 레이아웃
+- 실제 운영 서버 완전 배포
+- 상용 배포 자동화 전체 완성
+- 별도 모바일 앱 구현
+
+## 빠른 시작
+
+PowerShell에서 실행합니다.
+
+```powershell
+.\scripts\run-harness.ps1
+```
+
+반복 검증:
+
+```powershell
+.\scripts\run-harness.ps1 -Repeat 5
+```
+
+Connect IQ SDK와 developer key가 있는 경우:
+
+```powershell
+$env:CIQ_HOME = "C:\Garmin\ConnectIQ"
+.\scripts\run-harness.ps1 -WithSdk -Device edge840
+```
+
+`developer_key.der`는 로컬에만 두고 커밋하지 않습니다.
+
+## 프로젝트 구조
+
+```text
+source/
+  data/        위치/그룹 데이터 공급자
+  modes/       지도 모드와 특정인 거리 모드 렌더러
+  settings/    Connect IQ 설정 저장/로드
+  state/       앱 상태, rider, sync, target gap 모델
+  ui/          색상, 레이아웃 메트릭, UI primitive
+  util/        거리/방위각/시간 포맷 유틸
+fixtures/
+  group-location/ mock 정상/실패 시나리오
+scripts/
+  run-harness.ps1 SDK 없는 검증과 선택적 SDK 빌드
+docs/
+  요구사항, 아키텍처, API, 테스트, 릴리스 문서
+```
+
+## 검증 기준
+
+현재 기본 검증은 Connect IQ SDK가 없어도 실행됩니다.
+
+- `manifest.xml` 대상 기기 확인
+- Monkey C 핵심 모듈 존재 확인
+- fixture JSON 필수 필드와 값 범위 확인
+- 정상 거리 계산 시나리오 확인
+- timeout/no GPS/no target/empty 상태 재현 확인
+- 비밀값 하드코딩 패턴 탐지
+
+최근 실행 결과는 [TEST_RESULTS.md](./TEST_RESULTS.md)에 기록합니다.
+
+## 현재 버전
+
+현재 목표 버전은 `0.2.0-alpha`입니다. 지도 모드와 특정인 거리 모드가 mock 기준으로 검증되는 MVP 구조를 의미합니다.
+
+## 다음 단계
+
+- 실제 Connect IQ SDK 빌드 오류 보정
+- Garmin Device Simulator에서 Edge 840 기준 화면 확인
+- Edge 1050/550/850 대형 화면 메트릭 보정
+- 휴대폰 bridge와 실제 backend API 계약 확정
+- 2차 출시에서 Edge 530/830/1030/130 계열 대응 검토
