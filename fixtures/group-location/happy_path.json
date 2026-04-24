@@ -1,0 +1,53 @@
+{
+  "caseId": "happy_path",
+  "description": "GPS와 휴대폰 경유 서버 응답이 모두 정상인 지도/거리 모드 기본 흐름",
+  "device": {
+    "product": "edge840",
+    "screen": {
+      "width": 246,
+      "height": 322
+    }
+  },
+  "settings": {
+    "displayMode": "map",
+    "showFriends": true,
+    "targetRiderId": "rider-lee",
+    "refreshProfile": "normal"
+  },
+  "ownPosition": {
+    "lat": 37.5665,
+    "lon": 126.978,
+    "speedMps": 7.2,
+    "headingDeg": 82
+  },
+  "sync": {
+    "state": "synced",
+    "latencyMs": 180,
+    "retryable": false
+  },
+  "riders": [
+    {
+      "id": "rider-lee",
+      "name": "Lee",
+      "lat": 37.56672,
+      "lon": 126.97892,
+      "speedMps": 7.1,
+      "headingDeg": 84,
+      "ageSeconds": 8
+    },
+    {
+      "id": "rider-kim",
+      "name": "Kim",
+      "lat": 37.5658,
+      "lon": 126.9777,
+      "speedMps": 6.4,
+      "headingDeg": 260,
+      "ageSeconds": 11
+    }
+  ],
+  "expected": {
+    "mapState": "show_friends",
+    "targetState": "show_distance",
+    "minimumVisibleRiders": 2
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "caseId": "empty_group",
+  "description": "서버 응답은 정상이나 표시할 동료가 없는 상태",
+  "settings": {
+    "displayMode": "map",
+    "showFriends": true,
+    "targetRiderId": "",
+    "refreshProfile": "normal"
+  },
+  "ownPosition": {
+    "lat": 37.5665,
+    "lon": 126.978,
+    "speedMps": 5.0,
+    "headingDeg": 0
+  },
+  "sync": {
+    "state": "empty",
+    "latencyMs": 130,
+    "retryable": false
+  },
+  "riders": [],
+  "expected": {
+    "mapState": "empty",
+    "targetState": "no_target",
+    "minimumVisibleRiders": 0
+  }
+}

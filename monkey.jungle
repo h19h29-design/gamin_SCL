@@ -1,0 +1,11 @@
+project.manifest = manifest.xml
+base.sourcePath = source
+base.resourcePath = resources
+base.excludeAnnotations = test
+
+edge540.resourcePath = resources;resources-edge-small
+edge840.resourcePath = resources;resources-edge-small
+edge1040.resourcePath = resources;resources-edge-medium
+edge550.resourcePath = resources;resources-edge-large
+edge850.resourcePath = resources;resources-edge-large
+edge1050.resourcePath = resources;resources-edge-xlarge

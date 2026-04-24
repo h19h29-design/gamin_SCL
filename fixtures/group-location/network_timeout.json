@@ -1,0 +1,28 @@
+{
+  "caseId": "network_timeout",
+  "description": "휴대폰/서버 경유 동기화 timeout",
+  "settings": {
+    "displayMode": "map",
+    "showFriends": true,
+    "targetRiderId": "rider-lee",
+    "refreshProfile": "timeout"
+  },
+  "ownPosition": {
+    "lat": 37.5665,
+    "lon": 126.978,
+    "speedMps": 7.2,
+    "headingDeg": 82
+  },
+  "sync": {
+    "state": "timeout",
+    "latencyMs": 12000,
+    "retryable": true,
+    "retryAfterMs": 3000
+  },
+  "riders": [],
+  "expected": {
+    "mapState": "degraded",
+    "targetState": "degraded",
+    "minimumVisibleRiders": 0
+  }
+}

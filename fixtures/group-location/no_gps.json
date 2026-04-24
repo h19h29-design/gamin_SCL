@@ -1,0 +1,32 @@
+{
+  "caseId": "no_gps",
+  "description": "기기 위치 정보가 아직 없는 상태",
+  "settings": {
+    "displayMode": "target",
+    "showFriends": true,
+    "targetRiderId": "rider-lee",
+    "refreshProfile": "normal"
+  },
+  "ownPosition": null,
+  "sync": {
+    "state": "no_gps",
+    "latencyMs": 0,
+    "retryable": true
+  },
+  "riders": [
+    {
+      "id": "rider-lee",
+      "name": "Lee",
+      "lat": 37.56672,
+      "lon": 126.97892,
+      "speedMps": 7.1,
+      "headingDeg": 84,
+      "ageSeconds": 8
+    }
+  ],
+  "expected": {
+    "mapState": "degraded",
+    "targetState": "no_gps",
+    "minimumVisibleRiders": 0
+  }
+}

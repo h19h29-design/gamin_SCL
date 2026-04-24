@@ -1,0 +1,8 @@
+build/
+*.prg
+*.iq
+developer_key.der
+.env
+.env.*
+!.env.example
+

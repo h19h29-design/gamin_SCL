@@ -1,0 +1,37 @@
+{
+  "caseId": "no_target",
+  "description": "특정인 거리 모드에서 비교 대상이 선택되지 않은 상태",
+  "settings": {
+    "displayMode": "target",
+    "showFriends": true,
+    "targetRiderId": "",
+    "refreshProfile": "normal"
+  },
+  "ownPosition": {
+    "lat": 37.5665,
+    "lon": 126.978,
+    "speedMps": 7.2,
+    "headingDeg": 82
+  },
+  "sync": {
+    "state": "synced",
+    "latencyMs": 180,
+    "retryable": false
+  },
+  "riders": [
+    {
+      "id": "rider-lee",
+      "name": "Lee",
+      "lat": 37.56672,
+      "lon": 126.97892,
+      "speedMps": 7.1,
+      "headingDeg": 84,
+      "ageSeconds": 8
+    }
+  ],
+  "expected": {
+    "mapState": "show_friends",
+    "targetState": "no_target",
+    "minimumVisibleRiders": 1
+  }
+}

@@ -1,0 +1,28 @@
+<settings>
+    <setting propertyKey="@Properties.displayMode" title="@Strings.AppName">
+        <settingConfig type="list">
+            <listEntry value="map">지도 모드</listEntry>
+            <listEntry value="target">특정인 거리 모드</listEntry>
+            <listEntry value="off">끔</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.showFriends" title="친구 표시">
+        <settingConfig type="boolean"/>
+    </setting>
+    <setting propertyKey="@Properties.targetRiderId" title="비교 대상">
+        <settingConfig type="list">
+            <listEntry value="rider-lee">Lee</listEntry>
+            <listEntry value="rider-kim">Kim</listEntry>
+            <listEntry value="">선택 안 함</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.refreshProfile" title="갱신 옵션">
+        <settingConfig type="list">
+            <listEntry value="fast">빠름</listEntry>
+            <listEntry value="normal">기본</listEntry>
+            <listEntry value="battery">절전</listEntry>
+            <listEntry value="timeout">Timeout fixture</listEntry>
+            <listEntry value="offline">No phone fixture</listEntry>
+        </settingConfig>
+    </setting>
+</settings>
