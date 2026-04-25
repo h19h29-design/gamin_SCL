@@ -27,6 +27,8 @@
 - 로컬 API JSON 파일 저장소와 재시작 후 그룹 유지 검증 추가
 - 모바일 웹앱에 초대 링크, 공유 링크, Garmin 설정 복사 패널 추가
 - Connect IQ Device Simulator smoke 스크립트 추가
+- `package.json`, `Dockerfile`, `.env.example` 배포 후보 설정 추가
+- 배포 설정 검증 스크립트 추가
 
 ### 변경
 
@@ -41,6 +43,7 @@
 - 모바일 웹앱 기본 흐름을 access key 기반 초대 링크 구조로 변경
 - 검증용 API 저장소를 `build/api-validation-store.json`으로 분리
 - `run-harness.ps1`에 선택적 `-WithSimulator` 단계를 추가
+- `run-harness.ps1`가 배포 후보 설정을 기본 검증하도록 변경
 
 ### 수정
 
@@ -59,6 +62,7 @@
 - access key 없이 그룹 위치 조회를 요청하면 401로 거부되도록 보강
 - 공유 세션 업로드에 `shareSessionId`를 포함하도록 모바일 웹앱 보강
 - 시뮬레이터가 실행 중이 아닐 때 smoke 스크립트가 명확한 안내를 출력하도록 처리
+- API 서버가 `HOST`, `PORT`, `SCL_DATA_PATH` 환경 변수를 사용하도록 보강
 
 ### 알려진 이슈
 

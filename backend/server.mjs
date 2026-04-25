@@ -8,6 +8,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(__dirname, "..");
 const webRoot = path.join(projectRoot, "webapp");
 const port = Number(process.env.PORT || 8787);
+const host = process.env.HOST || "127.0.0.1";
 const storePath = process.env.SCL_DATA_PATH || path.join(projectRoot, "data", "scl-store.json");
 
 const groups = new Map();
@@ -403,6 +404,6 @@ const server = createServer(async (req, res) => {
   }
 });
 
-server.listen(port, "127.0.0.1", () => {
-  console.log(`Garmin SCL API listening on http://127.0.0.1:${port}`);
+server.listen(port, host, () => {
+  console.log(`Garmin SCL API listening on http://${host}:${port}`);
 });

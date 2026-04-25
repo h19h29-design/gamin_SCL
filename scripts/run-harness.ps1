@@ -43,6 +43,10 @@ for ($i = 1; $i -le $Repeat; $i++) {
         & (Join-Path $ProjectRoot "scripts/validate-api.ps1") -ProjectRoot $ProjectRoot
     }
 
+    Invoke-Step "Deployment config validation" {
+        & (Join-Path $ProjectRoot "scripts/validate-deploy-config.ps1") -ProjectRoot $ProjectRoot
+    }
+
     if ($WithSdk) {
         Invoke-Step "SDK discovery" {
             & (Join-Path $ProjectRoot "scripts/check-sdk.ps1") -ProjectRoot $ProjectRoot

@@ -1,0 +1,14 @@
+{
+  "name": "garmin-scl",
+  "version": "0.2.0-alpha",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node backend/server.mjs",
+    "validate:api": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/validate-api.ps1",
+    "validate:deploy": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/validate-deploy-config.ps1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

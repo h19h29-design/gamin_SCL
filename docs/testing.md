@@ -29,6 +29,7 @@ PowerShell에서 실행한다.
 - 로컬 API health/viewer/share-session/location-sync 흐름
 - 그룹 생성/초대 링크/access key 실패 흐름
 - API 서버 재시작 후 그룹 저장소 유지 흐름
+- `package.json`, `Dockerfile`, `.env.example` 배포 후보 설정
 - 비밀값 하드코딩 패턴
 
 ## Fixture Matrix

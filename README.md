@@ -104,7 +104,12 @@ docs/
 - 그룹 생성/초대 링크/access key 실패 흐름 검증
 - API 서버 재시작 후 그룹 저장소 유지 검증
 - 선택적 Device Simulator smoke 스크립트
+- 배포 후보 설정 검증
 - 비밀값 하드코딩 패턴 탐지
+
+## 배포 후보
+
+현재 서버는 `npm start` 또는 Docker로 실행할 수 있는 단일 Node 서비스입니다. 자세한 내용은 [docs/deployment.md](./docs/deployment.md)에 정리했습니다.
 
 최근 실행 결과는 [TEST_RESULTS.md](./TEST_RESULTS.md)에 기록합니다.
 

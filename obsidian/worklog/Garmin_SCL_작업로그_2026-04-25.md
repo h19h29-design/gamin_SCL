@@ -217,3 +217,38 @@
 - 버전/배포 메모:
   - 0.2.0-alpha에 재현 가능한 simulator smoke 진입점 포함
   - 0.3.0-alpha는 실제 smoke 통과와 화면 검증 기록이 기준
+
+---
+
+# Garmin SCL 작업 로그
+- 작업일시: 2026-04-25 오후
+- 브랜치: codex/garmin-scl-mvp
+- 목표: 운영 API 후보 배포 준비
+- 이번에 바꾼 것:
+  - `package.json` 시작 스크립트 추가
+  - `Dockerfile` 배포 후보 추가
+  - `.env.example` 환경 변수 예시 추가
+  - API 서버가 `HOST`, `PORT`, `SCL_DATA_PATH` 환경 변수를 사용하도록 변경
+  - `scripts/validate-deploy-config.ps1` 배포 설정 검증 추가
+  - `run-harness.ps1` 기본 흐름에 배포 설정 검증 추가
+  - `docs/deployment.md` 배포 후보 문서 추가
+- 주요 파일:
+  - package.json
+  - Dockerfile
+  - .env.example
+  - backend/server.mjs
+  - scripts/validate-deploy-config.ps1
+  - docs/deployment.md
+- 테스트 결과:
+  - `.\scripts\run-harness.ps1` 통과
+  - `.\scripts\run-harness.ps1 -WithSdk -Device edge840` 통과
+- 문제/리스크:
+  - 실제 클라우드 배포, HTTPS, 운영 인증, 운영 DB 연결은 아직 미실행
+  - Docker 빌드는 현재 세션에서 실행하지 않음
+- 다음 할 일:
+  - 배포 플랫폼 선택 후 preview 환경 구성
+  - 운영 DB 또는 SQLite persistence로 교체
+  - Garmin/웹앱의 운영 API URL 입력 흐름 확인
+- 버전/배포 메모:
+  - 0.2.0-alpha에 Node/Docker 배포 후보 설정 포함
+  - 0.3.0-alpha는 preview 배포와 Device Simulator smoke 검증이 기준
