@@ -37,10 +37,11 @@
 - Garmin 리소스 파서가 읽을 수 있는 launcher icon PNG로 교체
 - Edge 840 빌드 오류를 유발한 미지원 색상 상수 교체
 - settings list 값을 숫자 backing value로 변경하고 앱 설정 매핑 추가
+- Edge 540/840/1040/1050/550/850 SDK 빌드 통과 결과 기록
 
 ### 알려진 이슈
 
-- Edge 840 빌드는 통과했지만 Edge 540/1040/1050/550/850 빌드는 아직 별도 확인 필요
+- 1차 대상 기기 SDK 빌드는 통과했지만 Device Simulator 화면 검증은 아직 필요함
 - launcher icon은 MVP placeholder 상태이며 실제 스토어 제출용 자산으로 교체 필요
 - 실제 휴대폰 bridge/backend 구현체는 아직 mock 인터페이스 단계
 - 현재 세션에서 `D:` 드라이브와 Obsidian CLI가 확인되지 않아 작업로그는 `obsidian/worklog`와 다운로드 폴더에 우선 기록함

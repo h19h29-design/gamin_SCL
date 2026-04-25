@@ -39,6 +39,9 @@
 .\scripts\check-sdk.ps1
 .\scripts\resolve-ciq-env.ps1
 .\scripts\run-harness.ps1 -WithSdk -Device edge840
+foreach ($device in @("edge540", "edge840", "edge1040", "edge1050", "edge550", "edge850")) {
+    .\scripts\run-harness.ps1 -WithSdk -Device $device
+}
 ```
 
 ### 결과
@@ -56,6 +59,13 @@
 - SDK Manager 다운로드/압축 해제 완료
 - SDK 탐지 성공
 - Edge 840 `monkeyc` 빌드 성공
+- 1차 출시 대상 6개 기기 SDK 빌드 성공
+  - Edge 540
+  - Edge 840
+  - Edge 1040
+  - Edge 1050
+  - Edge 550
+  - Edge 850
 
 ### Fixture Coverage
 
@@ -75,7 +85,6 @@
 ### 미실행
 
 - Device Simulator 수동 화면 검증은 미실행
-- Edge 540/1040/1050/550/850 SDK 빌드는 아직 미실행
 
 ### 자체 리뷰 메모
 
