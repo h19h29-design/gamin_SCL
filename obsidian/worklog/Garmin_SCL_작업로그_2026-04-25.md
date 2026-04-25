@@ -185,3 +185,35 @@
 - 버전/배포 메모:
   - 0.2.0-alpha에 재시작 내구성 있는 로컬 API 검증 포함
   - 0.3.0-alpha는 운영 저장소/배포 후보와 화면 검증이 기준
+
+---
+
+# Garmin SCL 작업 로그
+- 작업일시: 2026-04-25 오후
+- 브랜치: codex/garmin-scl-mvp
+- 목표: Device Simulator smoke 검증 루프 스크립트화
+- 이번에 바꾼 것:
+  - `scripts/smoke-simulator.ps1` 추가
+  - `run-harness.ps1`에 선택적 `-WithSimulator` 단계 추가
+  - 시뮬레이터 미실행 시 실행 방법을 안내하도록 처리
+  - 최근 simulator 로그에서 crash/error 패턴을 탐지하는 smoke 구조 추가
+  - README, 테스트 문서, CHANGELOG, 테스트 결과, 릴리스 노트 갱신
+- 주요 파일:
+  - scripts/smoke-simulator.ps1
+  - scripts/run-harness.ps1
+  - docs/testing.md
+  - README.md
+  - TEST_RESULTS.md
+- 테스트 결과:
+  - smoke 스크립트 PowerShell 구문 검증 통과
+  - `.\scripts\run-harness.ps1 -WithSdk -Device edge840` 통과
+  - 시뮬레이터 미실행 상태에서 smoke 스크립트가 안내 메시지로 종료됨 확인
+- 문제/리스크:
+  - 실제 Device Simulator 화면 smoke는 simulator를 사용자가 먼저 실행한 뒤 확인 필요
+  - 숨김 자동 실행은 Windows/Connect IQ 조합에서 백그라운드 프로세스를 남길 수 있어 제외
+- 다음 할 일:
+  - simulator를 수동 실행한 상태에서 `.\scripts\run-harness.ps1 -WithSdk -WithSimulator -Device edge840` 실행
+  - 화면 캡처 또는 Playwright류 웹앱 렌더 검증 도입 여부 결정
+- 버전/배포 메모:
+  - 0.2.0-alpha에 재현 가능한 simulator smoke 진입점 포함
+  - 0.3.0-alpha는 실제 smoke 통과와 화면 검증 기록이 기준

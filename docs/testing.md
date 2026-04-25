@@ -83,6 +83,19 @@ foreach ($device in @("edge540", "edge840", "edge1040", "edge1050", "edge550", "
 
 ## 수동 시뮬레이터 체크리스트
 
+시뮬레이터 smoke 스크립트:
+
+```powershell
+& "$env:CIQ_HOME\bin\connectiq.bat"
+.\scripts\smoke-simulator.ps1 -Device edge840
+```
+
+전체 하네스에 포함하려면 시뮬레이터를 먼저 실행한 뒤 다음을 사용한다.
+
+```powershell
+.\scripts\run-harness.ps1 -WithSdk -WithSimulator -Device edge840
+```
+
 - Edge 840 기준 지도 모드가 뜬다.
 - Lee/Kim mock rider가 지도에 표시된다.
 - 친구 표시 off에서 마커가 숨겨진다.
@@ -95,4 +108,4 @@ foreach ($device in @("edge540", "edge840", "edge1040", "edge1050", "edge550", "
 
 ## 현재 검증 한계
 
-현재 작업 환경에서는 Connect IQ SDK와 developer key를 탐지해 1차 대상 기기 SDK 빌드를 통과했다. Device Simulator 수동 화면 검증과 실제 Garmin Connect Mobile 경유 네트워크 응답 검증은 아직 남아 있다.
+현재 작업 환경에서는 Connect IQ SDK와 developer key를 탐지해 1차 대상 기기 SDK 빌드를 통과했다. `smoke-simulator.ps1`는 추가되었지만, 현재 자동 실행에서는 시뮬레이터가 미실행 상태라 안내 메시지까지만 확인했다. Device Simulator 수동 화면 검증과 실제 Garmin Connect Mobile 경유 네트워크 응답 검증은 아직 남아 있다.

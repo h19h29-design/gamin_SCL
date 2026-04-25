@@ -40,6 +40,7 @@
 .\scripts\resolve-ciq-env.ps1
 .\scripts\validate-api.ps1
 .\scripts\run-harness.ps1 -WithSdk -Device edge840
+.\scripts\smoke-simulator.ps1 -Device edge840 -DurationSeconds 1
 foreach ($device in @("edge540", "edge840", "edge1040", "edge1050", "edge550", "edge850")) {
     .\scripts\run-harness.ps1 -WithSdk -Device $device
 }
@@ -88,6 +89,8 @@ monkeydo build\garmin-scl-edge840.prg edge840
 - groupId/groupAccessKey 설정과 access key 헤더 추가 후 1차 출시 대상 6개 기기 SDK 재빌드 성공
 - JSON 파일 저장소 추가 후 API 서버 재시작에도 생성 그룹 유지 확인
 - 모바일 웹 초대 링크/Garmin 설정 복사 패널 정적 검증 통과
+- `smoke-simulator.ps1` 구문 검증 통과
+- 시뮬레이터 미실행 상태에서 `smoke-simulator.ps1`가 실행 안내 메시지로 종료됨 확인
 
 ### Fixture Coverage
 
@@ -107,7 +110,7 @@ monkeydo build\garmin-scl-edge840.prg edge840
 ### 미실행
 
 - Device Simulator 수동 화면 검증은 미실행
-- 시뮬레이터 자동 실행은 crash log 기준 smoke 수준만 확인
+- 시뮬레이터 smoke 스크립트는 추가되었으나 현재 세션에서는 simulator 미실행 안내까지만 확인
 
 ### 자체 리뷰 메모
 
@@ -122,3 +125,4 @@ monkeydo build\garmin-scl-edge840.prg edge840
 - API 요청 pending timeout, URL trailing slash 정리, 서버 오류/empty/synced 결과 매핑을 빌드로 확인했다.
 - 로컬 API에 그룹 생성과 초대 링크, 보기/공유 access key를 추가하고 하네스로 정상/실패 흐름을 확인했다.
 - 로컬 API 저장소를 `data/scl-store.json` 기본값으로 추가하고 검증에서는 `build/api-validation-store.json`을 사용하도록 분리했다.
+- `scripts/smoke-simulator.ps1`로 simulator가 실행 중일 때 `monkeydo` smoke와 최근 로그 패턴 검사를 수행할 수 있게 했다.

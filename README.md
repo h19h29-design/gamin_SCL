@@ -59,6 +59,13 @@ $env:CIQ_HOME = "C:\Garmin\ConnectIQ"
 .\scripts\run-harness.ps1 -WithSdk -Device edge840
 ```
 
+시뮬레이터 smoke까지 확인하려면 Connect IQ simulator를 먼저 실행한 뒤 진행합니다.
+
+```powershell
+& "$env:CIQ_HOME\bin\connectiq.bat"
+.\scripts\run-harness.ps1 -WithSdk -WithSimulator -Device edge840
+```
+
 `developer_key.der`는 로컬에만 두고 커밋하지 않습니다.
 
 ## 프로젝트 구조
@@ -96,6 +103,7 @@ docs/
 - 로컬 API health/viewer/share-session/location-sync 검증
 - 그룹 생성/초대 링크/access key 실패 흐름 검증
 - API 서버 재시작 후 그룹 저장소 유지 검증
+- 선택적 Device Simulator smoke 스크립트
 - 비밀값 하드코딩 패턴 탐지
 
 최근 실행 결과는 [TEST_RESULTS.md](./TEST_RESULTS.md)에 기록합니다.

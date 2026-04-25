@@ -1,6 +1,7 @@
 param(
     [int]$Repeat = 1,
     [switch]$WithSdk,
+    [switch]$WithSimulator,
     [string]$Device = "edge840"
 )
 
@@ -49,6 +50,12 @@ for ($i = 1; $i -le $Repeat; $i++) {
 
         Invoke-Step "Connect IQ build" {
             & (Join-Path $ProjectRoot "scripts/build-ciq.ps1") -Device $Device
+        }
+    }
+
+    if ($WithSimulator) {
+        Invoke-Step "Simulator smoke" {
+            & (Join-Path $ProjectRoot "scripts/smoke-simulator.ps1") -Device $Device
         }
     }
 }
