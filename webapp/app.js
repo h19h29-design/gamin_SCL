@@ -26,11 +26,25 @@ const shareButton = document.querySelector("#shareButton");
 const createGroupButton = document.querySelector("#createGroupButton");
 const refreshButton = document.querySelector("#refreshButton");
 const batteryButton = document.querySelector("#batteryButton");
+const copyInviteButton = document.querySelector("#copyInviteButton");
+const copyShareButton = document.querySelector("#copyShareButton");
+const copyGarminButton = document.querySelector("#copyGarminButton");
 const batteryMode = document.querySelector("#batteryMode");
 const riderList = document.querySelector("#riderList");
 const riderCount = document.querySelector("#riderCount");
 const lastUpdated = document.querySelector("#lastUpdated");
 const groupName = document.querySelector("#groupName");
+const inviteLink = document.querySelector("#inviteLink");
+const shareLink = document.querySelector("#shareLink");
+const garminSetup = document.querySelector("#garminSetup");
+
+function currentWebUrl(key = accessKey) {
+  return `${window.location.origin}/?group=${encodeURIComponent(groupId)}&key=${encodeURIComponent(key)}`;
+}
+
+function currentGarminSetup() {
+  return `api=${apiBase} group=${groupId} key=${accessKey}`;
+}
 
 function toRad(value) {
   return value * Math.PI / 180;
@@ -93,6 +107,8 @@ async function createGroup() {
   groupId = data.groupId;
   accessKey = data.garmin.accessKey;
   shareKey = new URL(data.shareUrl).searchParams.get("key") || accessKey;
+  inviteLink.value = data.inviteUrl;
+  shareLink.value = data.shareUrl;
   group.name = data.groupName || "Ride Group";
   state.viewing = true;
   state.sharing = false;
@@ -155,6 +171,7 @@ async function uploadOwnLocation() {
     body: JSON.stringify({
       groupId,
       riderId: state.shareSession.riderId,
+      shareSessionId: state.shareSession.shareSessionId,
       displayName: "Mobile Rider",
       source: "mobile-web",
       timestamp: new Date().toISOString(),
@@ -272,8 +289,20 @@ function render() {
   batteryMode.textContent = state.batterySaver ? "절약" : "일반";
   batteryButton.textContent = state.batterySaver ? "일반 전환" : "절약 전환";
   lastUpdated.textContent = state.lastUpdatedAt ? `${state.lastUpdatedAt.toLocaleTimeString("ko-KR")} 갱신` : "업데이트 대기";
+  if (inviteLink.value === "--") inviteLink.value = currentWebUrl(accessKey);
+  if (shareLink.value === "--") shareLink.value = currentWebUrl(shareKey);
+  garminSetup.value = currentGarminSetup();
   drawMap();
   renderList();
+}
+
+async function copyText(value, label) {
+  if (navigator.clipboard) {
+    await navigator.clipboard.writeText(value);
+    state.statusMessage = `${label} 복사됨`;
+  } else {
+    state.statusMessage = `${label}: ${value}`;
+  }
 }
 
 async function withUiError(work) {
@@ -309,6 +338,18 @@ refreshButton.addEventListener("click", () => withUiError(async () => {
 
 createGroupButton.addEventListener("click", () => withUiError(async () => {
   await createGroup();
+}));
+
+copyInviteButton.addEventListener("click", () => withUiError(async () => {
+  await copyText(inviteLink.value, "초대 링크");
+}));
+
+copyShareButton.addEventListener("click", () => withUiError(async () => {
+  await copyText(shareLink.value, "공유 링크");
+}));
+
+copyGarminButton.addEventListener("click", () => withUiError(async () => {
+  await copyText(garminSetup.value, "Garmin 설정");
 }));
 
 batteryButton.addEventListener("click", () => {

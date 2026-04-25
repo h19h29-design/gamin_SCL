@@ -151,6 +151,36 @@ canvas {
   border-bottom: 1px solid var(--line);
 }
 
+.invite-panel {
+  display: grid;
+  grid-template-columns: 1fr 44px;
+  gap: 8px 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(18, 25, 24, .72);
+}
+
+.invite-panel div {
+  min-width: 0;
+}
+
+.invite-panel span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+
+.invite-panel output {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 700;
+}
+
 .status-row span,
 .section-heading span,
 .rider-meta {

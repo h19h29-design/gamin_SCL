@@ -10,19 +10,32 @@ $viewKey = "mockviewkey"
 $shareKey = "mocksharekey"
 $outLog = Join-Path $ProjectRoot "build\api-server.out.log"
 $errLog = Join-Path $ProjectRoot "build\api-server.err.log"
+$storePath = Join-Path $ProjectRoot "build\api-validation-store.json"
 $serverScript = Join-Path $ProjectRoot "backend\server.mjs"
 New-Item -ItemType Directory -Force -Path (Join-Path $ProjectRoot "build") | Out-Null
+if (Test-Path $storePath) {
+    Remove-Item -LiteralPath $storePath -Force
+}
 
-$server = Start-Process `
-    -FilePath "node" `
-    -ArgumentList @("`"$serverScript`"") `
-    -WorkingDirectory $ProjectRoot `
-    -WindowStyle Hidden `
-    -RedirectStandardOutput $outLog `
-    -RedirectStandardError $errLog `
-    -PassThru
+function Start-ApiServer {
+    $previousDataPath = $env:SCL_DATA_PATH
+    $env:SCL_DATA_PATH = $storePath
+    try {
+        return Start-Process `
+            -FilePath "node" `
+            -ArgumentList @("`"$serverScript`"") `
+            -WorkingDirectory $ProjectRoot `
+            -WindowStyle Hidden `
+            -RedirectStandardOutput $outLog `
+            -RedirectStandardError $errLog `
+            -PassThru
+    }
+    finally {
+        $env:SCL_DATA_PATH = $previousDataPath
+    }
+}
 
-try {
+function Wait-ApiReady {
     $ready = $false
     for ($i = 0; $i -lt 30; $i += 1) {
         try {
@@ -40,6 +53,12 @@ try {
     if (-not $ready) {
         throw "API server did not become ready. $(Get-Content $errLog -Raw)"
     }
+}
+
+$server = Start-ApiServer
+
+try {
+    Wait-ApiReady
 
     $created = Invoke-RestMethod `
         -Uri "$baseUrl/v1/scl/groups" `
@@ -57,6 +76,18 @@ try {
     $invite = Invoke-RestMethod -Uri "$baseUrl/v1/scl/groups/$($created.groupId)/invite?key=$($created.garmin.accessKey)" -Method Get
     if ($invite.groupId -ne $created.groupId) {
         throw "invite endpoint did not return created group."
+    }
+
+    if ($server -and -not $server.HasExited) {
+        Stop-Process -Id $server.Id -Force
+        $server.WaitForExit()
+    }
+    $server = Start-ApiServer
+    Wait-ApiReady
+
+    $persistedInvite = Invoke-RestMethod -Uri "$baseUrl/v1/scl/groups/$($created.groupId)/invite?key=$($created.garmin.accessKey)" -Method Get
+    if ($persistedInvite.groupId -ne $created.groupId) {
+        throw "created group did not survive API server restart."
     }
 
     try {

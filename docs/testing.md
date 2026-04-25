@@ -27,6 +27,8 @@ PowerShell에서 실행한다.
 - timeout/no GPS/no target/empty 상태
 - 모바일 웹 보기 전용/위치 공유 흐름
 - 로컬 API health/viewer/share-session/location-sync 흐름
+- 그룹 생성/초대 링크/access key 실패 흐름
+- API 서버 재시작 후 그룹 저장소 유지 흐름
 - 비밀값 하드코딩 패턴
 
 ## Fixture Matrix
@@ -93,4 +95,4 @@ foreach ($device in @("edge540", "edge840", "edge1040", "edge1050", "edge550", "
 
 ## 현재 검증 한계
 
-현재 작업 환경에는 Connect IQ SDK가 없어 `monkeyc` 빌드는 선택 검증으로 남아 있다. SDK 설치 후 첫 빌드에서 API 이름과 리소스 문법 보정이 필요할 수 있다.
+현재 작업 환경에서는 Connect IQ SDK와 developer key를 탐지해 1차 대상 기기 SDK 빌드를 통과했다. Device Simulator 수동 화면 검증과 실제 Garmin Connect Mobile 경유 네트워크 응답 검증은 아직 남아 있다.

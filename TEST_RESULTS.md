@@ -63,6 +63,7 @@ monkeydo build\garmin-scl-edge840.prg edge840
   - group creation
   - invite access
   - missing access rejection
+  - persistence after restart
   - view only
   - share session
   - location upload
@@ -85,6 +86,8 @@ monkeydo build\garmin-scl-edge840.prg edge840
 - `apiBaseUrl` 설정 미입력 시 mock 데이터 fallback 유지 확인
 - 로컬 API 검증 서버 기준 모바일 웹 fetch, 보기 전용, 위치 공유, 그룹 위치 조회 검증 통과
 - groupId/groupAccessKey 설정과 access key 헤더 추가 후 1차 출시 대상 6개 기기 SDK 재빌드 성공
+- JSON 파일 저장소 추가 후 API 서버 재시작에도 생성 그룹 유지 확인
+- 모바일 웹 초대 링크/Garmin 설정 복사 패널 정적 검증 통과
 
 ### Fixture Coverage
 
@@ -118,3 +121,4 @@ monkeydo build\garmin-scl-edge840.prg edge840
 - `SclApiClient`가 `Communications.makeWebRequest()`로 로컬 API 계약을 조회할 수 있는 구조를 추가했다.
 - API 요청 pending timeout, URL trailing slash 정리, 서버 오류/empty/synced 결과 매핑을 빌드로 확인했다.
 - 로컬 API에 그룹 생성과 초대 링크, 보기/공유 access key를 추가하고 하네스로 정상/실패 흐름을 확인했다.
+- 로컬 API 저장소를 `data/scl-store.json` 기본값으로 추가하고 검증에서는 `build/api-validation-store.json`을 사용하도록 분리했다.

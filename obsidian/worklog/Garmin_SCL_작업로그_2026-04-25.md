@@ -147,3 +147,41 @@
 - 버전/배포 메모:
   - 0.2.0-alpha에 그룹 생성/초대/access key 기반 로컬 API 흐름 포함
   - 0.3.0-alpha는 운영 API 후보 연결과 시뮬레이터 화면 검증이 기준
+
+---
+
+# Garmin SCL 작업 로그
+- 작업일시: 2026-04-25 오후
+- 브랜치: codex/garmin-scl-mvp
+- 목표: 로컬 API persistence와 초대 링크 UX 보강
+- 이번에 바꾼 것:
+  - 로컬 API에 JSON 파일 저장소 추가
+  - 기본 저장 경로를 `data/scl-store.json`으로 두고 커밋 제외 처리
+  - 검증 스크립트가 `build/api-validation-store.json`을 임시 저장소로 사용하도록 분리
+  - API 서버 재시작 후 생성 그룹 invite 조회가 유지되는지 검증 추가
+  - 모바일 웹앱에 초대 링크, 공유 링크, Garmin 설정 복사 패널 추가
+  - 모바일 웹 위치 업로드에 `shareSessionId` 포함
+  - README, API 문서, 테스트 문서, CHANGELOG, 릴리스 노트 갱신
+- 주요 파일:
+  - backend/server.mjs
+  - scripts/validate-api.ps1
+  - webapp/index.html
+  - webapp/app.js
+  - webapp/styles.css
+  - scripts/validate-webapp.ps1
+  - .gitignore
+  - docs/api-contracts.md
+  - docs/testing.md
+- 테스트 결과:
+  - `.\scripts\run-harness.ps1` 통과
+  - `.\scripts\run-harness.ps1 -WithSdk -Device edge840` 통과
+- 문제/리스크:
+  - JSON 저장소는 MVP/dev용이며 운영에서는 SQLite 또는 외부 DB로 교체 필요
+  - Playwright 패키지가 없어 브라우저 스크린샷 검증은 미실행
+- 다음 할 일:
+  - 1차 대상 6개 Edge SDK 전체 재빌드
+  - Device Simulator 화면 검증 또는 Playwright 기반 웹앱 렌더 검증 추가
+  - 운영 API 배포 후보 연결
+- 버전/배포 메모:
+  - 0.2.0-alpha에 재시작 내구성 있는 로컬 API 검증 포함
+  - 0.3.0-alpha는 운영 저장소/배포 후보와 화면 검증이 기준

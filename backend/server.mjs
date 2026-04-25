@@ -1,5 +1,5 @@
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -8,6 +8,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(__dirname, "..");
 const webRoot = path.join(projectRoot, "webapp");
 const port = Number(process.env.PORT || 8787);
+const storePath = process.env.SCL_DATA_PATH || path.join(projectRoot, "data", "scl-store.json");
 
 const groups = new Map();
 const defaultGroupId = "mockhanriver";
@@ -15,6 +16,10 @@ const legacyDefaultGroupId = "mock-hanriver";
 
 function nowIso() {
   return new Date().toISOString();
+}
+
+function mapValues(map) {
+  return Array.from(map.values());
 }
 
 function normalizeGroupId(groupId) {
@@ -69,6 +74,54 @@ function seedGroup(groupId = defaultGroupId) {
   };
   groups.set(groupId, group);
   return group;
+}
+
+function serializeGroup(group) {
+  return {
+    id: group.id,
+    name: group.name,
+    createdAt: group.createdAt,
+    expiresAt: group.expiresAt,
+    viewKey: group.viewKey,
+    shareKey: group.shareKey,
+    adminKey: group.adminKey,
+    riders: mapValues(group.riders),
+    sessions: mapValues(group.sessions)
+  };
+}
+
+function hydrateGroup(record) {
+  return {
+    id: record.id,
+    name: record.name,
+    createdAt: record.createdAt,
+    expiresAt: record.expiresAt,
+    viewKey: record.viewKey,
+    shareKey: record.shareKey,
+    adminKey: record.adminKey,
+    riders: new Map((record.riders || []).map((rider) => [rider.id, rider])),
+    sessions: new Map((record.sessions || []).map((session) => [session.shareSessionId, session]))
+  };
+}
+
+async function loadStore() {
+  if (!existsSync(storePath)) return;
+  const payload = JSON.parse(await readFile(storePath, "utf8"));
+  for (const record of payload.groups || []) {
+    if (record.id) {
+      groups.set(record.id, hydrateGroup(record));
+    }
+  }
+}
+
+async function saveStore() {
+  await mkdir(path.dirname(storePath), { recursive: true });
+  const payload = {
+    schemaVersion: 1,
+    savedAt: nowIso(),
+    groups: Array.from(groups.values()).map(serializeGroup)
+  };
+  await writeFile(storePath, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
 }
 
 function randomId(prefix) {
@@ -206,6 +259,7 @@ async function handleApi(req, res, url) {
       sessions: new Map()
     };
     groups.set(groupId, group);
+    await saveStore();
     json(res, 201, {
       groupId: group.id,
       groupName: group.name,
@@ -278,7 +332,8 @@ async function handleApi(req, res, url) {
     const shareSessionId = randomId("session");
     const riderId = `mobile-${shareSessionId}`;
     const expiresAt = new Date(Date.now() + durationMinutes * 60 * 1000).toISOString();
-    group.sessions.set(shareSessionId, { riderId, displayName, batteryMode, expiresAt });
+    group.sessions.set(shareSessionId, { shareSessionId, riderId, displayName, batteryMode, expiresAt });
+    await saveStore();
     json(res, 201, {
       shareSessionId,
       riderId,
@@ -317,6 +372,7 @@ async function handleApi(req, res, url) {
       source: String(body.source || "mobile-web"),
       updatedAt: Date.now()
     });
+    await saveStore();
 
     json(res, 202, {
       status: "accepted",
@@ -331,6 +387,7 @@ async function handleApi(req, res, url) {
   error(res, 404, "NOT_FOUND", "API route not found");
 }
 
+await loadStore();
 seedGroup(defaultGroupId);
 
 const server = createServer(async (req, res) => {
