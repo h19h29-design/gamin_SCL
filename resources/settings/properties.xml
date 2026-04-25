@@ -4,4 +4,6 @@
     <property id="targetRiderId" type="number">0</property>
     <property id="refreshProfile" type="number">1</property>
     <property id="apiBaseUrl" type="string"></property>
+    <property id="groupId" type="string">mockhanriver</property>
+    <property id="groupAccessKey" type="string"></property>
 </properties>

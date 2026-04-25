@@ -22,6 +22,8 @@
 - API 검증 스크립트와 API 실행 스크립트 추가
 - Garmin Connect IQ `Communications.makeWebRequest()` 기반 그룹 위치 API 클라이언트 골격 추가
 - `apiBaseUrl` 설정과 API 미설정 시 mock fallback 구조 추가
+- 로컬 API 그룹 생성, 초대 링크, 보기/공유 access key 검증 흐름 추가
+- Garmin 설정에 `groupId`와 `groupAccessKey` 추가
 
 ### 변경
 
@@ -33,6 +35,7 @@
 - 모바일 웹앱이 mock 상수 대신 로컬 API를 fetch하도록 변경
 - Connect IQ 데이터필드 위치 공급자를 API 우선, mock fallback 구조로 변경
 - API base URL 설정 입력 타입을 실제 URL 입력이 가능한 `url`로 정리
+- 모바일 웹앱 기본 흐름을 access key 기반 초대 링크 구조로 변경
 
 ### 수정
 
@@ -48,11 +51,12 @@
 - 시뮬레이터 crash를 유발한 float bearing 정규화 로직 수정
 - Edge 840 시뮬레이터 smoke 실행에서 신규 crash log 없음 확인
 - API 요청 pending 상태가 오래 지속될 때 timeout 상태로 저하 처리되도록 보강
+- access key 없이 그룹 위치 조회를 요청하면 401로 거부되도록 보강
 
 ### 알려진 이슈
 
 - 1차 대상 기기 SDK 빌드는 통과했지만 Device Simulator 화면 검증은 아직 필요함
 - launcher icon은 MVP placeholder 상태이며 실제 스토어 제출용 자산으로 교체 필요
 - 운영 휴대폰 bridge/backend 구현체는 아직 로컬 API와 인터페이스 단계
-- 실제 API base URL, 인증, 그룹 생성/초대 흐름은 운영 서버 단계에서 추가 필요
+- 실제 API base URL 배포, 지속 저장소, 운영 인증은 다음 단계에서 추가 필요
 - 현재 세션에서 `D:\My_Digital_Brain\04_Inbox` 경로가 존재하지 않아 Obsidian CLI vault의 `04_Inbox`와 저장소/다운로드 폴더에 작업로그를 기록함

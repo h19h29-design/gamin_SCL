@@ -39,11 +39,17 @@ class SclApiClient {
         _pending = true;
         _lastRequestedAt = now;
 
+        var groupId = settings.groupId;
+        if (groupId == null || groupId == "") {
+            groupId = "mockhanriver";
+        }
+
         var baseUrl = _trimTrailingSlash(settings.apiBaseUrl);
-        var url = baseUrl + "/v1/scl/groups/mock-hanriver/locations";
+        var url = baseUrl + "/v1/scl/groups/" + groupId + "/locations";
         var options = {
             :method => Communications.HTTP_REQUEST_METHOD_GET,
-            :responseType => Communications.HTTP_RESPONSE_CONTENT_TYPE_JSON
+            :responseType => Communications.HTTP_RESPONSE_CONTENT_TYPE_JSON,
+            :headers => _headers(settings)
         };
 
         Communications.makeWebRequest(url, null, options, method(:onGroupResponse));
@@ -64,6 +70,16 @@ class SclApiClient {
         }
 
         return value;
+    }
+
+    function _headers(settings) {
+        if (settings.groupAccessKey == null || settings.groupAccessKey == "") {
+            return {};
+        }
+
+        return {
+            "x-scl-access-key" => settings.groupAccessKey
+        };
     }
 
     function onGroupResponse(responseCode as Lang.Number, data as Null or Lang.Dictionary or Lang.String or PersistedContent.Iterator) as Void {

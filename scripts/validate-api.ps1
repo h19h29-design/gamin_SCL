@@ -5,6 +5,9 @@ param(
 
 $ErrorActionPreference = "Stop"
 $baseUrl = "http://127.0.0.1:$Port"
+$groupId = "mockhanriver"
+$viewKey = "mockviewkey"
+$shareKey = "mocksharekey"
 $outLog = Join-Path $ProjectRoot "build\api-server.out.log"
 $errLog = Join-Path $ProjectRoot "build\api-server.err.log"
 $serverScript = Join-Path $ProjectRoot "backend\server.mjs"
@@ -38,7 +41,35 @@ try {
         throw "API server did not become ready. $(Get-Content $errLog -Raw)"
     }
 
-    $viewer = Invoke-RestMethod -Uri "$baseUrl/v1/scl/groups/mock-hanriver/viewer" -Method Get
+    $created = Invoke-RestMethod `
+        -Uri "$baseUrl/v1/scl/groups" `
+        -Method Post `
+        -ContentType "application/json" `
+        -Body (@{
+            groupName = "QA Ride"
+            durationMinutes = 240
+        } | ConvertTo-Json)
+
+    if (-not $created.groupId -or -not $created.inviteUrl -or -not $created.garmin.accessKey) {
+        throw "group creation did not return invite and garmin settings."
+    }
+
+    $invite = Invoke-RestMethod -Uri "$baseUrl/v1/scl/groups/$($created.groupId)/invite?key=$($created.garmin.accessKey)" -Method Get
+    if ($invite.groupId -ne $created.groupId) {
+        throw "invite endpoint did not return created group."
+    }
+
+    try {
+        Invoke-RestMethod -Uri "$baseUrl/v1/scl/groups/$groupId/viewer" -Method Get | Out-Null
+        throw "viewer endpoint allowed missing access key."
+    }
+    catch {
+        if ($_.Exception.Response.StatusCode.value__ -ne 401) {
+            throw
+        }
+    }
+
+    $viewer = Invoke-RestMethod -Uri "$baseUrl/v1/scl/groups/$groupId/viewer?key=$viewKey" -Method Get
     if ($viewer.viewerMode -ne "view_only") {
         throw "viewer endpoint did not return view_only."
     }
@@ -47,7 +78,7 @@ try {
     }
 
     $session = Invoke-RestMethod `
-        -Uri "$baseUrl/v1/scl/groups/mock-hanriver/share-session" `
+        -Uri "$baseUrl/v1/scl/groups/$groupId/share-session?key=$shareKey" `
         -Method Post `
         -ContentType "application/json" `
         -Body (@{
@@ -68,8 +99,9 @@ try {
         -Method Post `
         -ContentType "application/json" `
         -Body (@{
-            groupId = "mock-hanriver"
+            groupId = $groupId
             riderId = $session.riderId
+            shareSessionId = $session.shareSessionId
             displayName = "QA Rider"
             source = "mobile-web"
             timestamp = (Get-Date).ToUniversalTime().ToString("o")
@@ -86,7 +118,7 @@ try {
         throw "location-sync did not accept upload."
     }
 
-    $locations = Invoke-RestMethod -Uri "$baseUrl/v1/scl/groups/mock-hanriver/locations" -Method Get
+    $locations = Invoke-RestMethod -Uri "$baseUrl/v1/scl/groups/$groupId/locations?key=$viewKey" -Method Get
     $uploaded = @($locations.riders | Where-Object { $_.id -eq $session.riderId })
     if ($uploaded.Count -ne 1) {
         throw "uploaded rider not found in group locations."

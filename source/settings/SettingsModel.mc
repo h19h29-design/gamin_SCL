@@ -6,17 +6,21 @@ class SettingsModel {
     var targetRiderId;
     var refreshProfile;
     var apiBaseUrl;
+    var groupId;
+    var groupAccessKey;
 
-    function initialize(mode, friendsEnabled, targetId, refresh, apiUrl) {
+    function initialize(mode, friendsEnabled, targetId, refresh, apiUrl, apiGroupId, apiAccessKey) {
         displayMode = mode;
         showFriends = friendsEnabled;
         targetRiderId = targetId;
         refreshProfile = refresh;
         apiBaseUrl = apiUrl;
+        groupId = apiGroupId;
+        groupAccessKey = apiAccessKey;
     }
 
     static function defaults() {
-        return new SettingsModel(DisplayMode.MAP, true, "rider-lee", "normal", "");
+        return new SettingsModel(DisplayMode.MAP, true, "rider-lee", "normal", "", "mockhanriver", "");
     }
 }
 
@@ -27,6 +31,8 @@ class SettingsStore {
         var target = Application.Properties.getValue("targetRiderId");
         var refresh = Application.Properties.getValue("refreshProfile");
         var apiBaseUrl = Application.Properties.getValue("apiBaseUrl");
+        var groupId = Application.Properties.getValue("groupId");
+        var groupAccessKey = Application.Properties.getValue("groupAccessKey");
 
         if (mode == null) {
             mode = 0;
@@ -43,8 +49,14 @@ class SettingsStore {
         if (apiBaseUrl == null) {
             apiBaseUrl = "";
         }
+        if (groupId == null || groupId == "") {
+            groupId = "mockhanriver";
+        }
+        if (groupAccessKey == null) {
+            groupAccessKey = "";
+        }
 
-        return new SettingsModel(_displayModeFromValue(mode), friends, _targetFromValue(target), _refreshFromValue(refresh), apiBaseUrl);
+        return new SettingsModel(_displayModeFromValue(mode), friends, _targetFromValue(target), _refreshFromValue(refresh), apiBaseUrl, groupId, groupAccessKey);
     }
 
     function save(settings) {
@@ -53,6 +65,8 @@ class SettingsStore {
         Application.Properties.setValue("targetRiderId", _targetToValue(settings.targetRiderId));
         Application.Properties.setValue("refreshProfile", _refreshToValue(settings.refreshProfile));
         Application.Properties.setValue("apiBaseUrl", settings.apiBaseUrl);
+        Application.Properties.setValue("groupId", settings.groupId);
+        Application.Properties.setValue("groupAccessKey", settings.groupAccessKey);
     }
 
     function _displayModeFromValue(value) {

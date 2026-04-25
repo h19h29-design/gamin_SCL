@@ -105,3 +105,45 @@
 - 버전/배포 메모:
   - 0.2.0-alpha 범위에 실제 API 연결 골격이 포함됨
   - 0.3.0-alpha는 설정 persistence, 실 API 응답 smoke, 릴리스 체크리스트 안정화가 기준
+
+---
+
+# Garmin SCL 작업 로그
+- 작업일시: 2026-04-25 오후
+- 브랜치: codex/garmin-scl-mvp
+- 목표: 실제 API 연결 다음 단계로 그룹 생성/초대/access key 흐름 추가
+- 이번에 바꾼 것:
+  - 로컬 API에 `POST /v1/scl/groups` 그룹 생성 추가
+  - 초대 링크와 보기/공유 access key 구조 추가
+  - access key 없는 그룹 조회 요청을 401로 거부
+  - 모바일 웹앱에 새 그룹 만들기 버튼과 초대 링크 key 기반 조회 추가
+  - Garmin 설정에 `SCL group ID`, `SCL group access key` 추가
+  - Garmin API 클라이언트가 groupId와 access key 헤더를 사용하도록 변경
+  - API/웹앱 검증 스크립트와 문서 갱신
+- 주요 파일:
+  - backend/server.mjs
+  - webapp/index.html
+  - webapp/app.js
+  - webapp/styles.css
+  - scripts/validate-api.ps1
+  - scripts/validate-webapp.ps1
+  - source/data/SclApiClient.mc
+  - source/settings/SettingsModel.mc
+  - resources/settings/properties.xml
+  - resources/settings/settings.xml
+  - docs/api-contracts.md
+- 테스트 결과:
+  - `.\scripts\run-harness.ps1` 통과
+  - `.\scripts\run-harness.ps1 -WithSdk -Device edge840` 통과
+  - Edge 540/840/1040/1050/550/850 전체 `.\scripts\run-harness.ps1 -WithSdk` 통과
+- 문제/리스크:
+  - 로컬 API는 아직 메모리 저장소라 재시작 시 그룹/세션이 사라짐
+  - access key는 MVP용 간단 접근 제어이며 운영 인증으로 대체 필요
+  - 실제 Garmin Connect Mobile 경유 네트워크 응답은 시뮬레이터/실기기 화면 검증 필요
+- 다음 할 일:
+  - 운영 배포 후보 API 환경 연결
+  - SQLite 또는 외부 저장소 기반 그룹/세션 persistence 추가
+  - 초대 링크 표시/공유 UX 정리
+- 버전/배포 메모:
+  - 0.2.0-alpha에 그룹 생성/초대/access key 기반 로컬 API 흐름 포함
+  - 0.3.0-alpha는 운영 API 후보 연결과 시뮬레이터 화면 검증이 기준

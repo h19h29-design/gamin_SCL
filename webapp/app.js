@@ -1,5 +1,8 @@
-const groupId = new URLSearchParams(window.location.search).get("group") || "mock-hanriver";
-const apiBase = new URLSearchParams(window.location.search).get("api") || window.location.origin;
+const params = new URLSearchParams(window.location.search);
+let groupId = params.get("group") || "mockhanriver";
+let accessKey = params.get("key") || "mockviewkey";
+let shareKey = params.get("shareKey") || (groupId === "mockhanriver" || groupId === "mock-hanriver" ? "mocksharekey" : accessKey);
+const apiBase = params.get("api") || window.location.origin;
 
 const group = {
   name: "Saturday Han River",
@@ -20,6 +23,7 @@ const canvas = document.querySelector("#teamCanvas");
 const ctx = canvas.getContext("2d");
 const viewButton = document.querySelector("#viewButton");
 const shareButton = document.querySelector("#shareButton");
+const createGroupButton = document.querySelector("#createGroupButton");
 const refreshButton = document.querySelector("#refreshButton");
 const batteryButton = document.querySelector("#batteryButton");
 const batteryMode = document.querySelector("#batteryMode");
@@ -57,7 +61,9 @@ function formatDistance(meters) {
 }
 
 async function api(path, options = {}) {
-  const response = await fetch(`${apiBase}${path}`, {
+  const separator = path.includes("?") ? "&" : "?";
+  const authedPath = accessKey ? `${path}${separator}key=${encodeURIComponent(accessKey)}` : path;
+  const response = await fetch(`${apiBase}${authedPath}`, {
     headers: { "content-type": "application/json" },
     ...options
   });
@@ -74,6 +80,26 @@ async function fetchTeamLocations() {
   group.riders = data.riders || [];
   state.lastUpdatedAt = new Date();
   state.statusMessage = "팀 위치를 불러왔습니다";
+}
+
+async function createGroup() {
+  const data = await api("/v1/scl/groups", {
+    method: "POST",
+    body: JSON.stringify({
+      groupName: "Ride Group",
+      durationMinutes: state.batterySaver ? 360 : 240
+    })
+  });
+  groupId = data.groupId;
+  accessKey = data.garmin.accessKey;
+  shareKey = new URL(data.shareUrl).searchParams.get("key") || accessKey;
+  group.name = data.groupName || "Ride Group";
+  state.viewing = true;
+  state.sharing = false;
+  state.shareSession = null;
+  state.statusMessage = "새 그룹을 만들었습니다";
+  window.history.replaceState(null, "", `/?group=${encodeURIComponent(groupId)}&key=${encodeURIComponent(accessKey)}`);
+  await fetchTeamLocations();
 }
 
 function currentPosition() {
@@ -99,14 +125,21 @@ function currentPosition() {
 }
 
 async function startShareSession() {
-  const session = await api(`/v1/scl/groups/${encodeURIComponent(groupId)}/share-session`, {
-    method: "POST",
-    body: JSON.stringify({
-      displayName: "Mobile Rider",
-      durationMinutes: 180,
-      batteryMode: state.batterySaver ? "battery_saver" : "normal"
-    })
-  });
+  const previousKey = accessKey;
+  accessKey = shareKey;
+  let session;
+  try {
+    session = await api(`/v1/scl/groups/${encodeURIComponent(groupId)}/share-session`, {
+      method: "POST",
+      body: JSON.stringify({
+        displayName: "Mobile Rider",
+        durationMinutes: 180,
+        batteryMode: state.batterySaver ? "battery_saver" : "normal"
+      })
+    });
+  } finally {
+    accessKey = previousKey;
+  }
   state.shareSession = session;
   state.sharing = true;
   await uploadOwnLocation();
@@ -272,6 +305,10 @@ shareButton.addEventListener("click", () => withUiError(async () => {
 refreshButton.addEventListener("click", () => withUiError(async () => {
   if (state.sharing) await uploadOwnLocation();
   if (state.viewing) await fetchTeamLocations();
+}));
+
+createGroupButton.addEventListener("click", () => withUiError(async () => {
+  await createGroup();
 }));
 
 batteryButton.addEventListener("click", () => {

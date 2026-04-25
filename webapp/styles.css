@@ -116,6 +116,10 @@ canvas {
   gap: 10px;
 }
 
+#createGroupButton {
+  grid-column: 1 / -1;
+}
+
 .primary-action,
 .secondary-action {
   min-height: 50px;

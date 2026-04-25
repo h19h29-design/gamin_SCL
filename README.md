@@ -39,10 +39,10 @@ PowerShell에서 실행합니다.
 브라우저에서 열기:
 
 ```text
-http://127.0.0.1:8787/?group=mock-hanriver
+http://127.0.0.1:8787/?group=mockhanriver&key=mockviewkey
 ```
 
-Garmin 데이터필드의 `SCL API base URL` 설정에 운영 또는 로컬 터널 URL을 입력하면 API 조회를 우선 사용합니다. 이 값을 비워 두면 mock fixture로 동작하므로 서버 없이도 지도 모드와 특정인 거리 모드를 검증할 수 있습니다.
+Garmin 데이터필드의 `SCL API base URL` 설정에 운영 또는 로컬 터널 URL을 입력하면 API 조회를 우선 사용합니다. 함께 `SCL group ID`와 `SCL group access key`를 넣으면 해당 그룹 위치를 조회합니다. 이 값을 비워 두면 mock fixture로 동작하므로 서버 없이도 지도 모드와 특정인 거리 모드를 검증할 수 있습니다.
 
 반복 검증:
 
@@ -92,6 +92,7 @@ docs/
 - timeout/no GPS/no target/empty 상태 재현 확인
 - 모바일 웹 보기 전용/위치 공유 fixture 확인
 - 로컬 API health/viewer/share-session/location-sync 검증
+- 그룹 생성/초대 링크/access key 실패 흐름 검증
 - 비밀값 하드코딩 패턴 탐지
 
 최근 실행 결과는 [TEST_RESULTS.md](./TEST_RESULTS.md)에 기록합니다.
@@ -102,9 +103,9 @@ docs/
 
 ## 다음 단계
 
-- 운영 API 인증과 그룹 생성/초대 흐름 추가
+- 운영 API 배포 후보 연결
 - Garmin Device Simulator에서 Edge 840 기준 화면 확인
 - Edge 1050/550/850 대형 화면 메트릭 보정
 - 모바일 웹앱 배포 후보 환경 연결
-- 휴대폰 bridge와 실제 backend API 인증 계약 확정
+- 휴대폰 bridge와 실제 backend access key 주입 방식 확정
 - 2차 출시에서 Edge 530/830/1030/130 계열 대응 검토

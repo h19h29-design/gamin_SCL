@@ -28,4 +28,10 @@
     <setting propertyKey="@Properties.apiBaseUrl" title="SCL API base URL">
         <settingConfig type="url"/>
     </setting>
+    <setting propertyKey="@Properties.groupId" title="SCL group ID">
+        <settingConfig type="alphaNumeric"/>
+    </setting>
+    <setting propertyKey="@Properties.groupAccessKey" title="SCL group access key">
+        <settingConfig type="alphaNumeric"/>
+    </setting>
 </settings>

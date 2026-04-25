@@ -27,15 +27,60 @@ POST /v1/scl/location-sync
 }
 ```
 
-Connect IQ 데이터필드는 `apiBaseUrl` 설정이 비어 있으면 mock fixture를 사용한다. `apiBaseUrl`이 설정되면 `Toybox.Communications.makeWebRequest()`로 위 그룹 위치 조회 API를 호출하고, 응답 성공 시 `SYNCED`, rider 없음 시 `EMPTY`, 서버 오류 시 `SERVER_ERROR`, 콜백 지연 시 `TIMEOUT`으로 저하 처리한다.
-
-MVP 단계의 그룹 ID 기본값은 `mock-hanriver`이며, 운영 단계에서는 모바일 웹앱의 그룹 생성/초대 흐름에서 발급된 그룹 ID를 설정 또는 휴대폰 bridge 메시지로 주입하는 방식으로 확장한다.
+공유 세션으로 업로드할 때는 `shareSessionId`를 함께 보낸다. 서버는 세션이 없거나 만료된 경우 `SHARE_SESSION_INVALID`로 거부한다.
 
 `source` 후보:
 
 - `garmin-phone-bridge`
 - `mobile-web`
 - `manual-test`
+
+## 그룹 생성
+
+```http
+POST /v1/scl/groups
+```
+
+```json
+{
+  "groupName": "Saturday Han River",
+  "durationMinutes": 240
+}
+```
+
+응답:
+
+```json
+{
+  "groupId": "groupabc123",
+  "groupName": "Saturday Han River",
+  "expiresAt": "2026-04-25T13:00:00Z",
+  "inviteUrl": "http://127.0.0.1:8787/?group=groupabc123&key=viewabc123",
+  "shareUrl": "http://127.0.0.1:8787/?group=groupabc123&key=shareabc123",
+  "garmin": {
+    "groupId": "groupabc123",
+    "accessKey": "viewabc123"
+  }
+}
+```
+
+MVP의 groupId와 access key는 Connect IQ 설정 입력을 단순하게 유지하기 위해 영숫자만 사용한다. 로그인은 요구하지 않고, 초대 링크의 key가 임시 접근 권한 역할을 한다.
+
+## 초대 확인
+
+```http
+GET /v1/scl/groups/{groupId}/invite?key={accessKey}
+```
+
+```json
+{
+  "groupId": "groupabc123",
+  "groupName": "Saturday Han River",
+  "expiresAt": "2026-04-25T13:00:00Z",
+  "viewerMode": "view_only",
+  "refreshAfterSeconds": 30
+}
+```
 
 ## 그룹 위치 조회
 
@@ -62,6 +107,10 @@ GET /v1/scl/groups/{groupId}/locations
   ]
 }
 ```
+
+Connect IQ 데이터필드는 `apiBaseUrl` 설정이 비어 있으면 mock fixture를 사용한다. `apiBaseUrl`이 설정되면 `Toybox.Communications.makeWebRequest()`로 위 그룹 위치 조회 API를 호출하고, 응답 성공 시 `SYNCED`, rider 없음 시 `EMPTY`, 서버 오류 시 `SERVER_ERROR`, 콜백 지연 시 `TIMEOUT`으로 저하 처리한다.
+
+MVP 단계의 Garmin 설정 기본 그룹 ID는 `mockhanriver`다. 로컬 웹앱 호환을 위해 서버는 기존 `mock-hanriver` 별칭도 받아들인다. 운영 단계에서는 모바일 웹앱의 그룹 생성/초대 흐름에서 발급된 groupId와 access key를 설정 또는 휴대폰 bridge 메시지로 주입하는 방식으로 확장한다.
 
 ## 모바일 보기 전용 조회
 
@@ -123,6 +172,7 @@ POST /v1/scl/groups/{groupId}/share-session
 - 보기 전용 사용자는 위치 업로드를 하지 않는다.
 - 로그에는 정밀 좌표와 토큰을 남기지 않는다.
 - `apiBaseUrl`은 사용자/테스터가 Connect IQ 설정에서 입력하며 저장소 기본값은 빈 문자열로 유지한다.
+- `groupId`와 `groupAccessKey`는 영숫자 초대 값만 사용하고, 저장소에는 운영 값을 넣지 않는다.
 
 ## 로컬 검증 서버
 
@@ -135,10 +185,12 @@ POST /v1/scl/groups/{groupId}/share-session
 검증되는 엔드포인트:
 
 - `GET /health`
-- `GET /v1/scl/groups/mock-hanriver/viewer`
-- `POST /v1/scl/groups/mock-hanriver/share-session`
+- `POST /v1/scl/groups`
+- `GET /v1/scl/groups/mockhanriver/invite?key=mockviewkey`
+- `GET /v1/scl/groups/mockhanriver/viewer?key=mockviewkey`
+- `POST /v1/scl/groups/mockhanriver/share-session?key=mocksharekey`
 - `POST /v1/scl/location-sync`
-- `GET /v1/scl/groups/mock-hanriver/locations`
+- `GET /v1/scl/groups/mockhanriver/locations?key=mockviewkey`
 
 자동 검증:
 

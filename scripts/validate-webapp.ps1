@@ -20,14 +20,14 @@ foreach ($relative in $required) {
 }
 
 $html = Get-Content (Join-Path $ProjectRoot "webapp/index.html") -Raw
-foreach ($needle in @("teamCanvas", "viewButton", "shareButton", "batteryButton")) {
+foreach ($needle in @("teamCanvas", "viewButton", "shareButton", "batteryButton", "createGroupButton")) {
     if ($html -notmatch $needle) {
         throw "webapp/index.html missing required control: $needle"
     }
 }
 
 $js = Get-Content (Join-Path $ProjectRoot "webapp/app.js") -Raw
-foreach ($needle in @("state.viewing", "state.sharing", "batterySaver", "distanceMeters")) {
+foreach ($needle in @("state.viewing", "state.sharing", "batterySaver", "distanceMeters", "createGroup")) {
     if ($js -notmatch [regex]::Escape($needle)) {
         throw "webapp/app.js missing behavior: $needle"
     }
