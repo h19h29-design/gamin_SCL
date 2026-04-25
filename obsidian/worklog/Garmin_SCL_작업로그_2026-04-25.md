@@ -1,0 +1,41 @@
+# Garmin SCL 작업 로그
+
+- 작업일시: 2026-04-25
+- 브랜치: codex/garmin-scl-mvp
+- 목표: mock alpha를 실제 Connect IQ 빌드 후보에 더 가깝게 안정화
+- 이번에 바꾼 것:
+  - `manifest.xml`에 `entry="SclDataFieldApp"` 추가
+  - 손상된 settings XML을 정상 XML로 교체
+  - Monkey C 런타임 문자열을 ASCII로 정리해 SDK 빌드 전 인코딩 리스크 축소
+  - 하네스가 resource XML, manifest entry, settings/property 참조를 검사하도록 강화
+  - fixture schema 검증을 caseId, 중복 rider, 좌표/속도/heading/age 범위, retry 규약까지 확장
+  - no phone, server error, stale rider, friends hidden, display off fixture 추가
+  - SDK 탐지 스크립트 추가
+  - 테스트 문서, 릴리스 절차, CHANGELOG, 릴리스 노트, 테스트 결과 갱신
+- 주요 파일:
+  - manifest.xml
+  - resources/settings/settings.xml
+  - scripts/static-check.ps1
+  - scripts/validate-fixtures.ps1
+  - scripts/validate-scenarios.ps1
+  - scripts/check-sdk.ps1
+  - fixtures/group-location/*.json
+  - docs/testing.md
+  - docs/release-process.md
+  - TEST_RESULTS.md
+  - CHANGELOG.md
+- 테스트 결과:
+  - `.\scripts\run-harness.ps1` 통과
+  - `.\scripts\check-sdk.ps1` 실행 결과 Connect IQ SDK 미발견
+- 문제/리스크:
+  - SDK가 없어 `monkeyc` 실제 빌드는 아직 미실행
+  - Device Simulator 수동 검증 미실행
+  - `WatchUi.DataField.initialize()` 호출 방식은 SDK 빌드에서 재확인 필요
+- 다음 할 일:
+  - Connect IQ SDK 설치 또는 `CIQ_HOME` 설정
+  - `.\scripts\run-harness.ps1 -WithSdk -Device edge840` 실행
+  - 6개 대상 기기별 SDK 빌드 확인
+  - Edge 840 Device Simulator에서 화면/설정 persistence 확인
+- 버전/배포 메모:
+  - 현재 상태는 0.2.0-alpha mock RC에 가까워짐
+  - 0.3.0-alpha 진입 조건은 SDK 빌드와 시뮬레이터 수동 검증

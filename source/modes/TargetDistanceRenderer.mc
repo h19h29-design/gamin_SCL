@@ -2,12 +2,12 @@ import Toybox.Graphics;
 
 class TargetDistanceRenderer {
     function render(dc, state) {
-        UiPrimitives.header(dc, "SCL 거리", state.getConnectionMessage());
+        UiPrimitives.header(dc, "SCL Gap", state.getConnectionMessage());
 
         var target = state.getSelectedTarget();
         var gap = state.getTargetGap();
         if (target == null || gap == null) {
-            UiPrimitives.centerMessage(dc, "비교 대상을 선택하세요");
+            UiPrimitives.centerMessage(dc, "Select target rider");
             return;
         }
 
@@ -21,14 +21,14 @@ class TargetDistanceRenderer {
 
         if (gap.etaDeltaSeconds != null) {
             dc.setColor(Colors.secondaryText(), Colors.background());
-            dc.drawText(metrics.centerX, metrics.height - 30, Graphics.FONT_XTINY, "추정 도달 " + TimeFormat.seconds(gap.etaDeltaSeconds), Graphics.TEXT_JUSTIFY_CENTER);
+            dc.drawText(metrics.centerX, metrics.height - 30, Graphics.FONT_XTINY, "ETA delta " + TimeFormat.seconds(gap.etaDeltaSeconds), Graphics.TEXT_JUSTIFY_CENTER);
         }
     }
 }
 
 class OffModeRenderer {
     function render(dc, state) {
-        UiPrimitives.header(dc, "SCL", "표시 모드 꺼짐");
-        UiPrimitives.centerMessage(dc, "라이딩 화면을 비웠습니다");
+        UiPrimitives.header(dc, "SCL", "Display off");
+        UiPrimitives.centerMessage(dc, "Hidden for ride screen");
     }
 }

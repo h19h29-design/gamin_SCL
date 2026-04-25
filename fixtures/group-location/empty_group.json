@@ -16,7 +16,8 @@
   "sync": {
     "state": "empty",
     "latencyMs": 130,
-    "retryable": false
+    "retryable": false,
+    "retryAfterMs": null
   },
   "riders": [],
   "expected": {

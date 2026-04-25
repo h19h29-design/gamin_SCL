@@ -1,22 +1,32 @@
 # 변경 기록
 
-## [0.2.0-alpha] - 2026-04-24
+## [0.2.0-alpha] - 2026-04-25
 
 ### 추가
+
 - Garmin SCL Connect IQ 데이터필드 MVP 초기 구조 추가
 - Edge 540/840/1040/1050/550/850 대상 manifest 초안 추가
 - 지도 모드와 특정인 거리 모드 렌더링 모듈 추가
 - 설정 저장 모델, mock 그룹 위치 클라이언트, 위치/거리 계산 유틸 추가
 - 정상/empty/timeout/no GPS/no target fixture 추가
+- no phone, server error, stale rider, friends hidden, display off fixture 추가
 - PowerShell 정적 검증, fixture 검증, 시나리오 검증 하네스 추가
+- SDK 탐지 스크립트 추가
 
 ### 변경
+
 - 빈 저장소에서 `codex/garmin-scl-mvp` 브랜치 기반 MVP 작업 구조로 전환
+- 정적 검증이 resource XML, manifest entry, settings/property 참조, 런타임 문자열 인코딩을 검사하도록 강화
+- fixture 검증이 caseId, 중복 rider, 좌표/속도/heading/age 범위, retry 규약을 검사하도록 강화
 
 ### 수정
+
 - GPS가 없을 때 mock 동기화가 `NO_GPS` 상태를 덮어쓰지 않도록 refresh guard 추가
+- 손상된 settings XML과 런타임 문자열을 빌드 안정성이 높은 ASCII 문자열로 정리
+- manifest에 `SclDataFieldApp` entry 속성 추가
 
 ### 알려진 이슈
+
 - 현재 환경에 Garmin Connect IQ SDK가 없어 실제 `monkeyc` 빌드는 아직 검증하지 못함
 - launcher icon은 MVP placeholder 상태이며 실제 스토어 제출용 자산으로 교체 필요
 - 실제 휴대폰 bridge/backend 구현체는 아직 mock 인터페이스 단계

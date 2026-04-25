@@ -11,11 +11,11 @@ class MockGroupLocationClient {
         var mode = state.getSettings().refreshProfile;
 
         if (mode == "timeout") {
-            return new SyncResult(SyncState.TIMEOUT, "서버 응답 지연 - 캐시 유지", null);
+            return new SyncResult(SyncState.TIMEOUT, "Server timeout - keep cache", null);
         }
 
         if (mode == "offline") {
-            return new SyncResult(SyncState.NO_PHONE, "휴대폰 연결 대기", null);
+            return new SyncResult(SyncState.NO_PHONE, "Waiting for phone", null);
         }
 
         var now = System.getTimer();
@@ -25,6 +25,6 @@ class MockGroupLocationClient {
             new RiderModel("rider-park", "Park", 37.56720, 126.98050, 5.9, 35.0, now - 180000, true)
         ];
 
-        return new SyncResult(SyncState.SYNCED, "mock 그룹 위치 동기화", riders);
+        return new SyncResult(SyncState.SYNCED, "Mock group synced", riders);
     }
 }

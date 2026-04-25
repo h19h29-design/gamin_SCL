@@ -27,3 +27,50 @@
 
 - GPS가 없을 때 mock 동기화가 `NO_GPS` 상태를 덮어쓰지 않도록 refresh guard를 추가했다.
 - 실제 SDK 빌드에서는 manifest/resource 문법과 launcher icon 자산을 추가 보정할 수 있다.
+
+## 2026-04-25
+
+### 실행 명령
+
+```powershell
+.\scripts\run-harness.ps1
+.\scripts\run-harness.ps1 -Repeat 10
+.\scripts\check-sdk.ps1
+```
+
+### 결과
+
+- 정적 구조 검증 통과
+- resource XML 파싱 검증 통과
+- manifest `entry="SclDataFieldApp"` 검증 통과
+- settings/property 참조 검증 통과
+- fixture 10개 검증 통과
+- 시나리오 검증 통과
+- 반복 실행 10회 통과
+- SDK 탐지 결과: 현재 환경에서 Connect IQ SDK 미발견
+
+### Fixture Coverage
+
+| caseId | 상태 |
+|---|---|
+| `happy_path` | 정상 |
+| `empty_group` | empty |
+| `network_timeout` | timeout |
+| `no_gps` | no GPS |
+| `no_target` | no target |
+| `no_phone_offline` | no phone |
+| `server_error` | server error |
+| `stale_rider` | stale rider |
+| `friends_hidden` | friends hidden |
+| `display_off` | off mode |
+
+### 미실행
+
+- Connect IQ SDK가 없어 `monkeyc` 빌드는 미실행
+- Device Simulator 수동 화면 검증은 미실행
+
+### 자체 리뷰 메모
+
+- 손상된 settings XML과 런타임 문자열 인코딩 리스크를 정리했다.
+- 하네스가 XML 리소스와 settings/property 계약을 직접 검사하도록 강화했다.
+- SDK 설치 후 첫 빌드에서 `WatchUi.DataField.initialize()` 호출 방식과 manifest/resource 세부 문법을 재확인해야 한다.

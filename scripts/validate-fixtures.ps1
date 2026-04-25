@@ -12,6 +12,7 @@ if ($files.Count -lt 4) {
 
 $failureCases = 0
 $happyCases = 0
+$caseIds = @{}
 
 foreach ($file in $files) {
     Write-Host "Validating fixture: $($file.Name)"
@@ -21,6 +22,20 @@ foreach ($file in $files) {
         if (-not ($json.PSObject.Properties.Name -contains $field)) {
             throw "$($file.Name): missing required field: $field"
         }
+    }
+
+    $expectedCaseId = [System.IO.Path]::GetFileNameWithoutExtension($file.Name)
+    if ($json.caseId -ne $expectedCaseId) {
+        throw "$($file.Name): caseId must match file name."
+    }
+
+    if ($caseIds.ContainsKey($json.caseId)) {
+        throw "$($file.Name): duplicate caseId: $($json.caseId)"
+    }
+    $caseIds[$json.caseId] = $true
+
+    if ([string]::IsNullOrWhiteSpace($json.description)) {
+        throw "$($file.Name): description must not be empty."
     }
 
     if ($json.settings.displayMode -notin @("map", "target", "off")) {
@@ -40,15 +55,49 @@ foreach ($file in $files) {
         }
     }
 
+    if ($json.sync.state -notin @("synced", "empty", "timeout", "no_gps", "no_phone", "server_error", "stale")) {
+        throw "$($file.Name): invalid sync.state."
+    }
+
+    if ($json.sync.latencyMs -lt 0) {
+        throw "$($file.Name): sync.latencyMs must be >= 0."
+    }
+
+    if ($json.sync.retryable -eq $true -and -not ($json.sync.PSObject.Properties.Name -contains "retryAfterMs")) {
+        throw "$($file.Name): retryable fixture must include retryAfterMs."
+    }
+
+    $riderIds = @{}
     foreach ($rider in @($json.riders)) {
         foreach ($field in @("id", "name", "lat", "lon", "speedMps", "headingDeg", "ageSeconds")) {
             if (-not ($rider.PSObject.Properties.Name -contains $field)) {
                 throw "$($file.Name): rider missing field: $field"
             }
         }
+
+        if ($riderIds.ContainsKey($rider.id)) {
+            throw "$($file.Name): duplicate rider id: $($rider.id)"
+        }
+        $riderIds[$rider.id] = $true
+
+        if ($rider.lat -lt -90 -or $rider.lat -gt 90) {
+            throw "$($file.Name): rider latitude out of range."
+        }
+        if ($rider.lon -lt -180 -or $rider.lon -gt 180) {
+            throw "$($file.Name): rider longitude out of range."
+        }
+        if ($rider.speedMps -lt 0 -or $rider.speedMps -gt 30) {
+            throw "$($file.Name): rider speedMps out of MVP range."
+        }
+        if ($rider.headingDeg -lt 0 -or $rider.headingDeg -ge 360) {
+            throw "$($file.Name): rider headingDeg out of range."
+        }
+        if ($rider.ageSeconds -lt 0) {
+            throw "$($file.Name): rider ageSeconds must be >= 0."
+        }
     }
 
-    if ($json.sync.state -eq "synced") {
+    if ($json.sync.state -eq "synced" -and $json.expected.mapState -notin @("empty", "friends_hidden", "off")) {
         $happyCases += 1
     }
     else {

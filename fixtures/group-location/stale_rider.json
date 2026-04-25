@@ -1,0 +1,47 @@
+{
+  "caseId": "stale_rider",
+  "description": "서버 응답은 성공했지만 일부 rider 위치가 오래된 상태",
+  "settings": {
+    "displayMode": "map",
+    "showFriends": true,
+    "targetRiderId": "rider-lee",
+    "refreshProfile": "normal"
+  },
+  "ownPosition": {
+    "lat": 37.5665,
+    "lon": 126.978,
+    "speedMps": 7.2,
+    "headingDeg": 82
+  },
+  "sync": {
+    "state": "synced",
+    "latencyMs": 210,
+    "retryable": false,
+    "retryAfterMs": null
+  },
+  "riders": [
+    {
+      "id": "rider-lee",
+      "name": "Lee",
+      "lat": 37.56672,
+      "lon": 126.97892,
+      "speedMps": 7.1,
+      "headingDeg": 84,
+      "ageSeconds": 8
+    },
+    {
+      "id": "rider-park",
+      "name": "Park",
+      "lat": 37.5672,
+      "lon": 126.9805,
+      "speedMps": 5.9,
+      "headingDeg": 35,
+      "ageSeconds": 180
+    }
+  ],
+  "expected": {
+    "mapState": "show_friends_with_stale_filtered",
+    "targetState": "show_distance",
+    "minimumVisibleRiders": 1
+  }
+}

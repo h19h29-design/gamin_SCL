@@ -35,6 +35,10 @@ for ($i = 1; $i -le $Repeat; $i++) {
     }
 
     if ($WithSdk) {
+        Invoke-Step "SDK discovery" {
+            & (Join-Path $ProjectRoot "scripts/check-sdk.ps1") -ProjectRoot $ProjectRoot
+        }
+
         Invoke-Step "Connect IQ build" {
             if (-not $env:CIQ_HOME) {
                 throw "CIQ_HOME is not set."

@@ -1,26 +1,26 @@
 <settings>
-    <setting propertyKey="@Properties.displayMode" title="@Strings.AppName">
+    <setting propertyKey="@Properties.displayMode" title="Display mode">
         <settingConfig type="list">
-            <listEntry value="map">지도 모드</listEntry>
-            <listEntry value="target">특정인 거리 모드</listEntry>
-            <listEntry value="off">끔</listEntry>
+            <listEntry value="map">Map mode</listEntry>
+            <listEntry value="target">Target gap mode</listEntry>
+            <listEntry value="off">Off</listEntry>
         </settingConfig>
     </setting>
-    <setting propertyKey="@Properties.showFriends" title="친구 표시">
+    <setting propertyKey="@Properties.showFriends" title="Show friends">
         <settingConfig type="boolean"/>
     </setting>
-    <setting propertyKey="@Properties.targetRiderId" title="비교 대상">
+    <setting propertyKey="@Properties.targetRiderId" title="Target rider">
         <settingConfig type="list">
             <listEntry value="rider-lee">Lee</listEntry>
             <listEntry value="rider-kim">Kim</listEntry>
-            <listEntry value="">선택 안 함</listEntry>
+            <listEntry value="">None</listEntry>
         </settingConfig>
     </setting>
-    <setting propertyKey="@Properties.refreshProfile" title="갱신 옵션">
+    <setting propertyKey="@Properties.refreshProfile" title="Refresh profile">
         <settingConfig type="list">
-            <listEntry value="fast">빠름</listEntry>
-            <listEntry value="normal">기본</listEntry>
-            <listEntry value="battery">절전</listEntry>
+            <listEntry value="fast">Fast</listEntry>
+            <listEntry value="normal">Normal</listEntry>
+            <listEntry value="battery">Battery saver</listEntry>
             <listEntry value="timeout">Timeout fixture</listEntry>
             <listEntry value="offline">No phone fixture</listEntry>
         </settingConfig>

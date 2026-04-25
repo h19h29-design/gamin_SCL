@@ -7,16 +7,16 @@ class MapModeRenderer {
             return;
         }
 
-        UiPrimitives.header(dc, "SCL 지도", state.getConnectionMessage());
+        UiPrimitives.header(dc, "SCL Map", state.getConnectionMessage());
 
         if (state.getConnectionState() == SyncState.NO_GPS) {
-            UiPrimitives.centerMessage(dc, "GPS 신호를 기다립니다");
+            UiPrimitives.centerMessage(dc, "Waiting for GPS");
             return;
         }
 
         var riders = state.getVisibleRiders();
         if (riders.size() == 0) {
-            UiPrimitives.centerMessage(dc, "근처 동료 없음");
+            UiPrimitives.centerMessage(dc, "No nearby riders");
             return;
         }
 

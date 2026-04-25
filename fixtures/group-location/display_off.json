@@ -1,0 +1,38 @@
+{
+  "caseId": "display_off",
+  "description": "표시 모드를 끈 상태",
+  "settings": {
+    "displayMode": "off",
+    "showFriends": true,
+    "targetRiderId": "rider-lee",
+    "refreshProfile": "normal"
+  },
+  "ownPosition": {
+    "lat": 37.5665,
+    "lon": 126.978,
+    "speedMps": 7.2,
+    "headingDeg": 82
+  },
+  "sync": {
+    "state": "synced",
+    "latencyMs": 180,
+    "retryable": false,
+    "retryAfterMs": null
+  },
+  "riders": [
+    {
+      "id": "rider-lee",
+      "name": "Lee",
+      "lat": 37.56672,
+      "lon": 126.97892,
+      "speedMps": 7.1,
+      "headingDeg": 84,
+      "ageSeconds": 8
+    }
+  ],
+  "expected": {
+    "mapState": "off",
+    "targetState": "off",
+    "minimumVisibleRiders": 0
+  }
+}

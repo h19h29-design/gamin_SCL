@@ -1,0 +1,28 @@
+{
+  "caseId": "server_error",
+  "description": "휴대폰은 연결됐지만 서버가 일시 오류를 반환한 상태",
+  "settings": {
+    "displayMode": "map",
+    "showFriends": true,
+    "targetRiderId": "rider-lee",
+    "refreshProfile": "normal"
+  },
+  "ownPosition": {
+    "lat": 37.5665,
+    "lon": 126.978,
+    "speedMps": 7.2,
+    "headingDeg": 82
+  },
+  "sync": {
+    "state": "server_error",
+    "latencyMs": 430,
+    "retryable": true,
+    "retryAfterMs": 10000
+  },
+  "riders": [],
+  "expected": {
+    "mapState": "degraded",
+    "targetState": "degraded",
+    "minimumVisibleRiders": 0
+  }
+}

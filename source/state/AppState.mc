@@ -14,7 +14,7 @@ class AppState {
         _riders = [];
         _connectionState = SyncState.IDLE;
         _targetGap = null;
-        _message = "준비 중";
+        _message = "Ready";
     }
 
     function applySettings(settings) {
@@ -58,7 +58,7 @@ class AppState {
     function applySyncResult(result) {
         if (result == null) {
             _connectionState = SyncState.SERVER_ERROR;
-            _message = "그룹 데이터를 불러오지 못했습니다";
+            _message = "Group data unavailable";
             return;
         }
 
@@ -80,7 +80,7 @@ class AppState {
 
     function getConnectionMessage() {
         if (_connectionState == SyncState.SYNCED && _riders.size() == 0) {
-            return "표시할 동료가 없습니다";
+            return "No riders";
         }
         return _message;
     }
@@ -128,17 +128,17 @@ class AppState {
 
     function getDisplaySummary() {
         if (_connectionState == SyncState.NO_GPS) {
-            return "GPS 대기";
+            return "GPS wait";
         }
         if (_settings.displayMode == DisplayMode.OFF) {
-            return "SCL 끔";
+            return "SCL off";
         }
         if (_settings.displayMode == DisplayMode.TARGET) {
             if (_targetGap == null) {
-                return "대상 없음";
+                return "No target";
             }
             return _targetGap.formatDistance();
         }
-        return getVisibleRiders().size() + "명";
+        return getVisibleRiders().size() + " riders";
     }
 }

@@ -11,7 +11,8 @@
   "sync": {
     "state": "no_gps",
     "latencyMs": 0,
-    "retryable": true
+    "retryable": true,
+    "retryAfterMs": 5000
   },
   "riders": [
     {

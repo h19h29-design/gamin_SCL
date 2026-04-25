@@ -8,12 +8,30 @@
 
 ## 릴리스 전 체크
 
-- `.\scripts\run-harness.ps1 -Repeat 3` 통과
-- 가능하면 `.\scripts\run-harness.ps1 -WithSdk -Device edge840` 통과
+- `.\scripts\run-harness.ps1 -Repeat 10` 통과
+- `.\scripts\check-sdk.ps1`로 SDK 설치 여부 기록
+- 가능하면 6개 대상 기기별 SDK 빌드 통과
+  - `edge540`
+  - `edge840`
+  - `edge1040`
+  - `edge1050`
+  - `edge550`
+  - `edge850`
 - README, ROADMAP, CHANGELOG 업데이트
 - `docs/testing.md`의 수동 체크리스트 기록
 - Obsidian 작업 로그 작성
 - 릴리스 노트 작성
+
+## Mock Alpha RC Gate
+
+- resource XML이 모두 PowerShell XML 파서로 통과
+- `manifest.xml`에 `entry="SclDataFieldApp"` 존재
+- `settings.xml`의 `propertyKey`가 `properties.xml`의 property id와 일치
+- fixture `caseId`와 파일명이 일치
+- rider 좌표, 속도, heading, age 값 범위 통과
+- retryable fixture에는 `retryAfterMs` 존재
+- 정상 흐름 1개 이상, 실패/저하/안내 흐름 3개 이상 존재
+- no GPS, no phone, timeout, server error, empty, no target, stale, friends hidden, display off 케이스 존재
 
 ## 브랜치 원칙
 

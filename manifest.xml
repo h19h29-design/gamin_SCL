@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq" version="3">
-    <iq:application id="3fbc6b72-9f31-4c4e-a6b2-2efddc1a9c10" type="datafield" name="@Strings.AppName" launcherIcon="@Drawables.LauncherIcon" minApiLevel="5.2.0">
+    <iq:application id="3fbc6b72-9f31-4c4e-a6b2-2efddc1a9c10" type="datafield" name="@Strings.AppName" entry="SclDataFieldApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="5.2.0">
         <iq:products>
             <iq:product id="edge540"/>
             <iq:product id="edge840"/>

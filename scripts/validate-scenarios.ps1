@@ -28,6 +28,10 @@ foreach ($file in Get-ChildItem $fixtureDir -Filter "*.json") {
     Write-Host "Validating scenario: $($case.caseId)"
 
     $visibleRiders = @($case.riders | Where-Object { $_.ageSeconds -lt 120 })
+    if ($case.settings.showFriends -eq $false -or $case.settings.displayMode -eq "off") {
+        $visibleRiders = @()
+    }
+
     if ($visibleRiders.Count -lt $case.expected.minimumVisibleRiders) {
         throw "$($case.caseId): fewer visible riders than expected."
     }
@@ -53,8 +57,16 @@ foreach ($file in Get-ChildItem $fixtureDir -Filter "*.json") {
         }
     }
 
-    if ($case.sync.state -in @("timeout", "no_gps", "no_phone") -and $case.expected.mapState -ne "degraded") {
+    if ($case.sync.state -in @("timeout", "no_gps", "no_phone", "server_error") -and $case.expected.mapState -ne "degraded") {
         throw "$($case.caseId): degraded sync state should expect degraded mapState."
+    }
+
+    if ($case.settings.showFriends -eq $false -and $case.expected.mapState -ne "friends_hidden") {
+        throw "$($case.caseId): showFriends=false should expect friends_hidden mapState."
+    }
+
+    if ($case.settings.displayMode -eq "off" -and $case.expected.mapState -ne "off") {
+        throw "$($case.caseId): displayMode=off should expect off mapState."
     }
 }
 

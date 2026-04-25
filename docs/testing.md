@@ -18,11 +18,29 @@ PowerShell에서 실행한다.
 
 - 필수 파일과 폴더 존재
 - manifest 대상 기기 등록
+- manifest `entry`와 resource XML 파싱
+- settings/property 참조 일관성
 - Monkey C 핵심 모듈 존재
+- 런타임 소스의 비ASCII 문자열 차단
 - fixture JSON 구조와 값 범위
 - 정상 흐름 거리 계산
 - timeout/no GPS/no target/empty 상태
 - 비밀값 하드코딩 패턴
+
+## Fixture Matrix
+
+| caseId | 표시 모드 | 갱신 옵션 | sync.state | 기대 지도 상태 | 기대 거리 상태 | 확인 포인트 |
+|---|---|---|---|---|---|---|
+| `happy_path` | map | normal | synced | show_friends | show_distance | 기본 지도와 대상 거리 |
+| `empty_group` | map | normal | empty | empty | no_target | 동료 없음 안내 |
+| `network_timeout` | map | timeout | timeout | degraded | degraded | timeout degraded UI |
+| `no_gps` | target | normal | no_gps | degraded | no_gps | GPS 대기 상태 |
+| `no_target` | target | normal | synced | show_friends | no_target | 비교 대상 없음 |
+| `no_phone_offline` | map | offline | no_phone | degraded | degraded | 휴대폰 bridge 없음 |
+| `server_error` | map | normal | server_error | degraded | degraded | 서버 오류와 재시도 |
+| `stale_rider` | map | normal | synced | show_friends_with_stale_filtered | show_distance | 오래된 rider 필터 |
+| `friends_hidden` | map | normal | synced | friends_hidden | show_distance | 친구 마커 숨김 |
+| `display_off` | off | normal | synced | off | off | 표시 끔 |
 
 ## SDK 빌드 검증
 
@@ -33,15 +51,30 @@ $env:CIQ_HOME = "C:\Garmin\ConnectIQ"
 .\scripts\run-harness.ps1 -WithSdk -Device edge840
 ```
 
+SDK 발견 여부만 확인:
+
+```powershell
+.\scripts\check-sdk.ps1
+```
+
+릴리스 후보에서는 가능한 경우 아래 대상 기기를 모두 빌드한다.
+
+```powershell
+foreach ($device in @("edge540", "edge840", "edge1040", "edge1050", "edge550", "edge850")) {
+    .\scripts\run-harness.ps1 -WithSdk -Device $device
+}
+```
+
 ## 수동 시뮬레이터 체크리스트
 
 - Edge 840 기준 지도 모드가 뜬다.
 - Lee/Kim mock rider가 지도에 표시된다.
-- 친구 표시 off에서 empty/숨김 상태가 나온다.
+- 친구 표시 off에서 마커가 숨겨진다.
 - 특정인 거리 모드에서 Lee 거리와 앞/뒤가 표시된다.
 - target 없음에서 안내 문구가 나온다.
 - timeout refreshProfile에서 서버 응답 지연 메시지가 나온다.
 - no GPS 상태에서 앱이 멈추지 않는다.
+- display off 상태에서 라이딩 화면을 비운다.
 - 재실행 후 설정값이 유지된다.
 
 ## 현재 검증 한계

@@ -83,7 +83,7 @@ class TargetGap {
     }
 
     function formatRelation() {
-        return relation == "ahead" ? "앞쪽" : "뒤쪽";
+        return relation == "ahead" ? "Ahead" : "Behind";
     }
 }
 

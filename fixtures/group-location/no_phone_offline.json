@@ -1,0 +1,28 @@
+{
+  "caseId": "no_phone_offline",
+  "description": "Garmin 기기와 휴대폰 bridge 연결이 없는 상태",
+  "settings": {
+    "displayMode": "map",
+    "showFriends": true,
+    "targetRiderId": "rider-lee",
+    "refreshProfile": "offline"
+  },
+  "ownPosition": {
+    "lat": 37.5665,
+    "lon": 126.978,
+    "speedMps": 7.2,
+    "headingDeg": 82
+  },
+  "sync": {
+    "state": "no_phone",
+    "latencyMs": 0,
+    "retryable": true,
+    "retryAfterMs": 5000
+  },
+  "riders": [],
+  "expected": {
+    "mapState": "degraded",
+    "targetState": "degraded",
+    "minimumVisibleRiders": 0
+  }
+}
