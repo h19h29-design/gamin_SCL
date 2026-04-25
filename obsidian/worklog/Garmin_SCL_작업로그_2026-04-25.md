@@ -14,6 +14,9 @@
   - JDK 21 설치
   - Garmin SDK Manager 다운로드 및 압축 해제
   - Java/SDK 경로 자동 탐지 스크립트와 빌드 스크립트 추가
+  - 모바일 웹 Team View mock 프로토타입 추가
+  - 모바일 웹 보기 전용/위치 공유 fixture 추가
+  - 요구사항/아키텍처/API 문서에 Wahoo/비Garmin 사용자 흐름 반영
   - 테스트 문서, 릴리스 절차, CHANGELOG, 릴리스 노트, 테스트 결과 갱신
 - 주요 파일:
   - manifest.xml
@@ -25,6 +28,11 @@
   - scripts/resolve-ciq-env.ps1
   - scripts/build-ciq.ps1
   - docs/sdk-setup.md
+  - webapp/index.html
+  - webapp/styles.css
+  - webapp/app.js
+  - scripts/validate-webapp.ps1
+  - fixtures/mobile-web/*.json
   - fixtures/group-location/*.json
   - docs/testing.md
   - docs/release-process.md
@@ -33,6 +41,7 @@
 - 테스트 결과:
   - `.\scripts\run-harness.ps1` 통과
   - `.\scripts\run-harness.ps1 -Repeat 10` 통과
+  - `.\scripts\validate-webapp.ps1` 통과
   - `.\scripts\check-sdk.ps1` 실행 결과 Connect IQ SDK 미발견
   - JDK 21 탐지 성공
 - 문제/리스크:

@@ -1,0 +1,20 @@
+{
+  "caseId": "team_view_only",
+  "description": "먼저 도착한 라이더가 위치 공유 없이 팀 위치만 확인하는 흐름",
+  "viewer": {
+    "sharing": false,
+    "viewing": true,
+    "batteryMode": "normal"
+  },
+  "group": {
+    "id": "mock-hanriver",
+    "name": "Saturday Han River",
+    "expiresInMinutes": 180
+  },
+  "expected": {
+    "canViewTeam": true,
+    "uploadsOwnLocation": false,
+    "requiresLogin": false,
+    "defaultRefreshSeconds": 30
+  }
+}

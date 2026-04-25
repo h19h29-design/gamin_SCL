@@ -9,6 +9,7 @@ Garmin SCL은 로드자전거 라이딩 중 Garmin Edge 기기 안에서 동료 
 - 지원 대상: Edge 540, Edge 840, Edge 1040, Edge 1050, Edge 550, Edge 850
 - 지도 모드: 내 위치 중심의 상대 위치 미니맵과 친구 마커 표시
 - 특정인 거리 모드: 선택한 1명과의 거리, 앞/뒤 여부, 추정 도달 시간 구조 표시
+- 모바일 웹 Team View: Wahoo/비Garmin 사용자가 폰에서 위치 공유 또는 보기 전용으로 참여
 - 설정: 표시 모드, 친구 표시, 비교 대상, 갱신 옵션
 - 오류 처리: no GPS, no phone, timeout, empty riders, no target, stale rider
 - 검증: mock fixture 기반 정상 흐름 1개와 실패/저하 흐름 3개 이상
@@ -58,6 +59,8 @@ fixtures/
   group-location/ mock 정상/실패 시나리오
 scripts/
   run-harness.ps1 SDK 없는 검증과 선택적 SDK 빌드
+webapp/
+  모바일 Team View mock 프로토타입
 docs/
   요구사항, 아키텍처, API, 테스트, 릴리스 문서
 ```
@@ -71,6 +74,7 @@ docs/
 - fixture JSON 필수 필드와 값 범위 확인
 - 정상 거리 계산 시나리오 확인
 - timeout/no GPS/no target/empty 상태 재현 확인
+- 모바일 웹 보기 전용/위치 공유 fixture 확인
 - 비밀값 하드코딩 패턴 탐지
 
 최근 실행 결과는 [TEST_RESULTS.md](./TEST_RESULTS.md)에 기록합니다.
@@ -84,5 +88,6 @@ docs/
 - 실제 Connect IQ SDK 빌드 오류 보정
 - Garmin Device Simulator에서 Edge 840 기준 화면 확인
 - Edge 1050/550/850 대형 화면 메트릭 보정
+- 모바일 웹앱을 실제 backend API client로 교체
 - 휴대폰 bridge와 실제 backend API 계약 확정
 - 2차 출시에서 Edge 530/830/1030/130 계열 대응 검토

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Garmin SCL Team View</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="topbar" aria-label="Group status">
+      <div>
+        <p class="eyebrow">Garmin SCL</p>
+        <h1>Team View</h1>
+      </div>
+      <button id="refreshButton" class="icon-button" type="button" aria-label="Refresh team locations">↻</button>
+    </section>
+
+    <section class="map-stage" aria-label="Team location map">
+      <canvas id="teamCanvas" width="720" height="720"></canvas>
+      <div class="map-overlay">
+        <p id="groupName">Saturday Han River</p>
+        <strong id="riderCount">0 riders</strong>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Location sharing controls">
+      <button id="viewButton" class="primary-action" type="button">팀 위치 보기</button>
+      <button id="shareButton" class="secondary-action" type="button">내 위치 공유 시작</button>
+    </section>
+
+    <section class="status-row" aria-label="Battery and freshness status">
+      <div>
+        <span>배터리 모드</span>
+        <strong id="batteryMode">일반</strong>
+      </div>
+      <button id="batteryButton" type="button">절약 전환</button>
+    </section>
+
+    <section class="rider-list" aria-label="Team riders">
+      <div class="section-heading">
+        <h2>팀원 위치</h2>
+        <span id="lastUpdated">업데이트 대기</span>
+      </div>
+      <ul id="riderList"></ul>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "caseId": "share_and_view",
+  "description": "Wahoo 또는 비Garmin 사용자가 폰으로 위치를 공유하면서 팀 위치도 확인하는 흐름",
+  "viewer": {
+    "sharing": true,
+    "viewing": true,
+    "batteryMode": "battery_saver"
+  },
+  "group": {
+    "id": "mock-hanriver",
+    "name": "Saturday Han River",
+    "expiresInMinutes": 180
+  },
+  "expected": {
+    "canViewTeam": true,
+    "uploadsOwnLocation": true,
+    "requiresLogin": false,
+    "defaultRefreshSeconds": 60
+  }
+}

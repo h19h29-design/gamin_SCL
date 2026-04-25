@@ -11,6 +11,7 @@
 - `.\scripts\run-harness.ps1 -Repeat 10` 통과
 - `.\scripts\check-sdk.ps1`로 SDK 설치 여부 기록
 - `.\scripts\resolve-ciq-env.ps1`로 Java/SDK 경로 확인
+- `.\scripts\validate-webapp.ps1`로 모바일 웹앱 mock 검증
 - 가능하면 6개 대상 기기별 SDK 빌드 통과
   - `edge540`
   - `edge840`
@@ -33,6 +34,8 @@
 - retryable fixture에는 `retryAfterMs` 존재
 - 정상 흐름 1개 이상, 실패/저하/안내 흐름 3개 이상 존재
 - no GPS, no phone, timeout, server error, empty, no target, stale, friends hidden, display off 케이스 존재
+- 모바일 웹 보기 전용과 위치 공유 fixture 존재
+- 모바일 웹은 로그인 없이 팀 위치 보기와 내 위치 공유를 분리
 
 ## 브랜치 원칙
 

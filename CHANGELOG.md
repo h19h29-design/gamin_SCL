@@ -15,6 +15,9 @@
 - Java/Connect IQ SDK 경로 자동 탐지 스크립트 추가
 - Connect IQ 빌드 전용 PowerShell 스크립트 추가
 - SDK 준비 문서 추가
+- 모바일 웹 Team View mock 프로토타입 추가
+- 모바일 웹 보기 전용/위치 공유 fixture 추가
+- 모바일 웹 정적 검증 스크립트 추가
 
 ### 변경
 
@@ -22,6 +25,7 @@
 - 정적 검증이 resource XML, manifest entry, settings/property 참조, 런타임 문자열 인코딩을 검사하도록 강화
 - fixture 검증이 caseId, 중복 rider, 좌표/속도/heading/age 범위, retry 규약을 검사하도록 강화
 - `run-harness.ps1 -WithSdk`가 공통 빌드 스크립트를 사용하도록 변경
+- 요구사항과 API 계약에 Wahoo/비Garmin 사용자의 모바일 웹 참여 흐름 반영
 
 ### 수정
 
@@ -29,6 +33,7 @@
 - 손상된 settings XML과 런타임 문자열을 빌드 안정성이 높은 ASCII 문자열로 정리
 - manifest에 `SclDataFieldApp` entry 속성 추가
 - 인코딩이 깨진 테스트/릴리스 문서를 한국어로 재작성
+- 인코딩이 깨진 요구사항/아키텍처/API 문서를 한국어로 재작성
 
 ### 알려진 이슈
 

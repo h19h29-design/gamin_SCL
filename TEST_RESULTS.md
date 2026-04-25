@@ -34,6 +34,7 @@
 
 ```powershell
 .\scripts\run-harness.ps1
+.\scripts\run-harness.ps1 -Repeat 3
 .\scripts\run-harness.ps1 -Repeat 10
 .\scripts\check-sdk.ps1
 .\scripts\resolve-ciq-env.ps1
@@ -47,6 +48,8 @@
 - settings/property 참조 검증 통과
 - fixture 10개 검증 통과
 - 시나리오 검증 통과
+- 모바일 웹앱 정적 검증 통과
+- 반복 실행 3회 통과
 - 반복 실행 10회 통과
 - JDK 21 설치 및 Java 경로 탐지 성공
 - SDK Manager 다운로드/압축 해제 완료
@@ -77,4 +80,5 @@
 - 손상된 settings XML과 런타임 문자열 인코딩 리스크를 정리했다.
 - 하네스가 XML 리소스와 settings/property 계약을 직접 검사하도록 강화했다.
 - `scripts/build-ciq.ps1`로 SDK 설치 후 바로 빌드할 수 있게 준비했다.
+- `webapp/` mock 프로토타입으로 보기 전용 Team View와 위치 공유 시작/중지를 분리했다.
 - SDK 설치 후 첫 빌드에서 `WatchUi.DataField.initialize()` 호출 방식과 manifest/resource 세부 문법을 재확인해야 한다.

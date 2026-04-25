@@ -1,0 +1,184 @@
+const group = {
+  name: "Saturday Han River",
+  own: { lat: 37.5665, lon: 126.9780, name: "Me" },
+  riders: [
+    { id: "rider-lee", name: "Lee", lat: 37.56672, lon: 126.97892, ageSeconds: 14, speedKph: 25.6 },
+    { id: "rider-kim", name: "Kim", lat: 37.56580, lon: 126.97770, ageSeconds: 42, speedKph: 22.9 },
+    { id: "rider-park", name: "Park", lat: 37.56720, lon: 126.98050, ageSeconds: 180, speedKph: 18.4 }
+  ]
+};
+
+const state = {
+  viewing: false,
+  sharing: false,
+  batterySaver: false,
+  lastUpdatedAt: null
+};
+
+const canvas = document.querySelector("#teamCanvas");
+const ctx = canvas.getContext("2d");
+const viewButton = document.querySelector("#viewButton");
+const shareButton = document.querySelector("#shareButton");
+const refreshButton = document.querySelector("#refreshButton");
+const batteryButton = document.querySelector("#batteryButton");
+const batteryMode = document.querySelector("#batteryMode");
+const riderList = document.querySelector("#riderList");
+const riderCount = document.querySelector("#riderCount");
+const lastUpdated = document.querySelector("#lastUpdated");
+const groupName = document.querySelector("#groupName");
+
+function toRad(value) {
+  return value * Math.PI / 180;
+}
+
+function distanceMeters(a, b) {
+  const earth = 6371000;
+  const dLat = toRad(b.lat - a.lat);
+  const dLon = toRad(b.lon - a.lon);
+  const lat1 = toRad(a.lat);
+  const lat2 = toRad(b.lat);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
+  return earth * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+}
+
+function bearing(a, b) {
+  const lat1 = toRad(a.lat);
+  const lat2 = toRad(b.lat);
+  const dLon = toRad(b.lon - a.lon);
+  const y = Math.sin(dLon) * Math.cos(lat2);
+  const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLon);
+  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+}
+
+function formatDistance(meters) {
+  if (meters >= 1000) return `${(meters / 1000).toFixed(1)} km`;
+  return `${Math.round(meters)} m`;
+}
+
+function drawMap() {
+  const size = canvas.width;
+  ctx.clearRect(0, 0, size, size);
+  ctx.fillStyle = "#101816";
+  ctx.fillRect(0, 0, size, size);
+
+  const center = size / 2;
+  const radius = size * 0.38;
+
+  ctx.strokeStyle = "rgba(242,247,243,.18)";
+  ctx.lineWidth = 2;
+  [0.33, 0.66, 1].forEach((scale) => {
+    ctx.beginPath();
+    ctx.arc(center, center, radius * scale, 0, Math.PI * 2);
+    ctx.stroke();
+  });
+
+  ctx.strokeStyle = "rgba(242,247,243,.12)";
+  ctx.beginPath();
+  ctx.moveTo(center - radius, center);
+  ctx.lineTo(center + radius, center);
+  ctx.moveTo(center, center - radius);
+  ctx.lineTo(center, center + radius);
+  ctx.stroke();
+
+  ctx.fillStyle = "#62d98e";
+  ctx.beginPath();
+  ctx.arc(center, center, 9, 0, Math.PI * 2);
+  ctx.fill();
+
+  if (!state.viewing) {
+    ctx.fillStyle = "#9fafaa";
+    ctx.font = "700 28px Segoe UI";
+    ctx.textAlign = "center";
+    ctx.fillText("보기 버튼을 누르세요", center, center + 58);
+    return;
+  }
+
+  group.riders.forEach((rider) => {
+    const distance = Math.min(distanceMeters(group.own, rider), 1000);
+    const angle = toRad(bearing(group.own, rider));
+    const x = center + Math.sin(angle) * (distance / 1000) * radius;
+    const y = center - Math.cos(angle) * (distance / 1000) * radius;
+    const stale = rider.ageSeconds > 120;
+
+    ctx.fillStyle = stale ? "#7e8b87" : "#f3c969";
+    ctx.beginPath();
+    ctx.arc(x, y, 8, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#f2f7f3";
+    ctx.font = "700 22px Segoe UI";
+    ctx.textAlign = "left";
+    ctx.fillText(rider.name, x + 14, y + 7);
+  });
+}
+
+function renderList() {
+  const riders = state.viewing ? group.riders : [];
+  riderCount.textContent = `${riders.length} riders`;
+  groupName.textContent = group.name;
+  riderList.innerHTML = "";
+
+  riders
+    .map((rider) => ({ ...rider, distance: distanceMeters(group.own, rider) }))
+    .sort((a, b) => a.distance - b.distance)
+    .forEach((rider) => {
+      const stale = rider.ageSeconds > 120;
+      const item = document.createElement("li");
+      item.innerHTML = `
+        <span class="dot ${stale ? "stale" : ""}"></span>
+        <div>
+          <div class="rider-name">${rider.name}</div>
+          <div class="rider-meta">${stale ? "위치 오래됨" : `${rider.ageSeconds}초 전`} · ${rider.speedKph.toFixed(1)} km/h</div>
+        </div>
+        <div class="distance">${formatDistance(rider.distance)}</div>
+      `;
+      riderList.appendChild(item);
+    });
+
+  if (riders.length === 0) {
+    const item = document.createElement("li");
+    item.innerHTML = `
+      <span class="dot stale"></span>
+      <div>
+        <div class="rider-name">보기 대기</div>
+        <div class="rider-meta">원할 때만 팀 위치를 불러옵니다</div>
+      </div>
+      <div class="distance">--</div>
+    `;
+    riderList.appendChild(item);
+  }
+}
+
+function render() {
+  viewButton.textContent = state.viewing ? "팀 위치 숨기기" : "팀 위치 보기";
+  shareButton.textContent = state.sharing ? "내 위치 공유 중지" : "내 위치 공유 시작";
+  shareButton.classList.toggle("active", state.sharing);
+  batteryMode.textContent = state.batterySaver ? "절약" : "일반";
+  batteryButton.textContent = state.batterySaver ? "일반 전환" : "절약 전환";
+  lastUpdated.textContent = state.lastUpdatedAt ? `${state.lastUpdatedAt.toLocaleTimeString("ko-KR")} 갱신` : "업데이트 대기";
+  drawMap();
+  renderList();
+}
+
+viewButton.addEventListener("click", () => {
+  state.viewing = !state.viewing;
+  state.lastUpdatedAt = state.viewing ? new Date() : state.lastUpdatedAt;
+  render();
+});
+
+shareButton.addEventListener("click", () => {
+  state.sharing = !state.sharing;
+  render();
+});
+
+refreshButton.addEventListener("click", () => {
+  if (state.viewing) state.lastUpdatedAt = new Date();
+  render();
+});
+
+batteryButton.addEventListener("click", () => {
+  state.batterySaver = !state.batterySaver;
+  render();
+});
+
+render();

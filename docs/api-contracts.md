@@ -1,6 +1,6 @@
 # 위치 동기화 API 초안
 
-실제 서버는 아직 구현하지 않는다. 이 문서는 휴대폰 bridge와 backend가 맞춰야 할 계약 초안이다.
+실제 서버는 아직 구현하지 않는다. 이 문서는 Garmin phone bridge, 모바일 웹앱, backend가 맞춰야 할 계약 초안이다.
 
 ## 위치 업로드
 
@@ -10,9 +10,10 @@ POST /v1/scl/location-sync
 
 ```json
 {
-  "deviceId": "mock-device-id",
-  "userId": "mock-user-id",
-  "timestamp": "2026-04-24T10:30:00Z",
+  "groupId": "mock-group",
+  "riderId": "rider-lee",
+  "source": "garmin-phone-bridge",
+  "timestamp": "2026-04-25T10:30:00Z",
   "location": {
     "lat": 37.56,
     "lng": 126.97,
@@ -21,11 +22,16 @@ POST /v1/scl/location-sync
     "speedMps": 7.1,
     "headingDegrees": 84
   },
-  "source": "garmin",
   "sequence": 128,
   "clientSyncId": "mock-client-sync-id"
 }
 ```
+
+`source` 후보:
+
+- `garmin-phone-bridge`
+- `mobile-web`
+- `manual-test`
 
 ## 그룹 위치 조회
 
@@ -36,7 +42,8 @@ GET /v1/scl/groups/{groupId}/locations
 ```json
 {
   "groupId": "mock-group",
-  "serverTime": "2026-04-24T10:30:02Z",
+  "serverTime": "2026-04-25T10:30:02Z",
+  "expiresAt": "2026-04-25T13:00:00Z",
   "riders": [
     {
       "id": "rider-lee",
@@ -45,9 +52,51 @@ GET /v1/scl/groups/{groupId}/locations
       "lon": 126.97892,
       "speedMps": 7.1,
       "headingDeg": 84,
-      "ageSeconds": 8
+      "ageSeconds": 8,
+      "source": "mobile-web"
     }
   ]
+}
+```
+
+## 모바일 보기 전용 조회
+
+```http
+GET /v1/scl/groups/{groupId}/viewer
+```
+
+보기 전용 조회는 자신의 위치를 업로드하지 않는다.
+
+```json
+{
+  "groupId": "mock-group",
+  "viewerMode": "view_only",
+  "refreshAfterSeconds": 30,
+  "riders": []
+}
+```
+
+## 모바일 공유 세션 시작
+
+```http
+POST /v1/scl/groups/{groupId}/share-session
+```
+
+```json
+{
+  "displayName": "Lee",
+  "durationMinutes": 180,
+  "batteryMode": "normal"
+}
+```
+
+응답:
+
+```json
+{
+  "shareSessionId": "mock-share-session",
+  "expiresAt": "2026-04-25T13:00:00Z",
+  "uploadEverySeconds": 15
 }
 ```
 
@@ -55,10 +104,10 @@ GET /v1/scl/groups/{groupId}/locations
 
 ```json
 {
-  "errorCode": "SERVER_TEMPORARILY_UNAVAILABLE",
-  "message": "Temporary unavailable",
-  "retryable": true,
-  "retryAfterMs": 3000
+  "errorCode": "GROUP_EXPIRED",
+  "message": "Group link expired",
+  "retryable": false,
+  "retryAfterMs": null
 }
 ```
 
@@ -66,4 +115,6 @@ GET /v1/scl/groups/{groupId}/locations
 
 - 운영 API URL, 토큰, 사용자 ID, device ID는 저장소에 하드코딩하지 않는다.
 - fixture에는 가짜 좌표와 가짜 식별자만 둔다.
+- 그룹 링크는 만료 시간을 가진다.
+- 보기 전용 사용자는 위치 업로드를 하지 않는다.
 - 로그에는 정밀 좌표와 토큰을 남기지 않는다.
