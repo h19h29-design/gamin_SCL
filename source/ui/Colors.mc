@@ -14,7 +14,7 @@ module Colors {
     }
 
     function accent() {
-        return Graphics.COLOR_CYAN;
+        return Graphics.COLOR_BLUE;
     }
 
     function grid() {

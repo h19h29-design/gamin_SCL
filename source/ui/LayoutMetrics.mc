@@ -12,7 +12,8 @@ class LayoutMetrics {
         height = h;
         centerX = w / 2;
         centerY = h / 2;
-        mapRadius = Math.min(w, h - 56) / 2 - 10;
+        var shortSide = (w < (h - 56)) ? w : (h - 56);
+        mapRadius = shortSide / 2 - 10;
         if (mapRadius < 56) {
             mapRadius = 56;
         }
@@ -29,7 +30,7 @@ class LayoutMetrics {
 
         var distance = GeoMath.distanceMeters(own.lat, own.lon, rider.lat, rider.lon);
         var bearing = GeoMath.bearingDegrees(own.lat, own.lon, rider.lat, rider.lon);
-        var clamped = Math.min(distance, 1000.0);
+        var clamped = distance < 1000.0 ? distance : 1000.0;
         var scale = radius / 1000.0;
         var angle = Math.toRadians(bearing);
         return [

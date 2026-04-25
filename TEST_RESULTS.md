@@ -38,6 +38,7 @@
 .\scripts\run-harness.ps1 -Repeat 10
 .\scripts\check-sdk.ps1
 .\scripts\resolve-ciq-env.ps1
+.\scripts\run-harness.ps1 -WithSdk -Device edge840
 ```
 
 ### 결과
@@ -53,7 +54,8 @@
 - 반복 실행 10회 통과
 - JDK 21 설치 및 Java 경로 탐지 성공
 - SDK Manager 다운로드/압축 해제 완료
-- SDK 탐지 결과: 현재 환경에서 Connect IQ SDK 미발견
+- SDK 탐지 성공
+- Edge 840 `monkeyc` 빌드 성공
 
 ### Fixture Coverage
 
@@ -72,8 +74,8 @@
 
 ### 미실행
 
-- Connect IQ SDK가 없어 `monkeyc` 빌드는 미실행
 - Device Simulator 수동 화면 검증은 미실행
+- Edge 540/1040/1050/550/850 SDK 빌드는 아직 미실행
 
 ### 자체 리뷰 메모
 
@@ -81,4 +83,4 @@
 - 하네스가 XML 리소스와 settings/property 계약을 직접 검사하도록 강화했다.
 - `scripts/build-ciq.ps1`로 SDK 설치 후 바로 빌드할 수 있게 준비했다.
 - `webapp/` mock 프로토타입으로 보기 전용 Team View와 위치 공유 시작/중지를 분리했다.
-- SDK 설치 후 첫 빌드에서 `WatchUi.DataField.initialize()` 호출 방식과 manifest/resource 세부 문법을 재확인해야 한다.
+- launcher icon PNG, 색상 상수, settings list backing value 문제를 실제 빌드로 확인하고 수정했다.

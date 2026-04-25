@@ -1,9 +1,9 @@
 <settings>
     <setting propertyKey="@Properties.displayMode" title="Display mode">
         <settingConfig type="list">
-            <listEntry value="map">Map mode</listEntry>
-            <listEntry value="target">Target gap mode</listEntry>
-            <listEntry value="off">Off</listEntry>
+            <listEntry value="0">Map mode</listEntry>
+            <listEntry value="1">Target gap mode</listEntry>
+            <listEntry value="2">Off</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.showFriends" title="Show friends">
@@ -11,18 +11,18 @@
     </setting>
     <setting propertyKey="@Properties.targetRiderId" title="Target rider">
         <settingConfig type="list">
-            <listEntry value="rider-lee">Lee</listEntry>
-            <listEntry value="rider-kim">Kim</listEntry>
-            <listEntry value="">None</listEntry>
+            <listEntry value="0">Lee</listEntry>
+            <listEntry value="1">Kim</listEntry>
+            <listEntry value="2">None</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.refreshProfile" title="Refresh profile">
         <settingConfig type="list">
-            <listEntry value="fast">Fast</listEntry>
-            <listEntry value="normal">Normal</listEntry>
-            <listEntry value="battery">Battery saver</listEntry>
-            <listEntry value="timeout">Timeout fixture</listEntry>
-            <listEntry value="offline">No phone fixture</listEntry>
+            <listEntry value="0">Fast</listEntry>
+            <listEntry value="1">Normal</listEntry>
+            <listEntry value="2">Battery saver</listEntry>
+            <listEntry value="3">Timeout fixture</listEntry>
+            <listEntry value="4">No phone fixture</listEntry>
         </settingConfig>
     </setting>
 </settings>

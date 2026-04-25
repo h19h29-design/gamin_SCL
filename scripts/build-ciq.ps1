@@ -44,10 +44,24 @@ $outDir = Join-Path $ProjectRoot $OutputDir
 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 $outFile = Join-Path $outDir "garmin-scl-$Device.prg"
 
-& (Join-Path $env:CIQ_HOME "bin\monkeyc.bat") `
+$oldErrorActionPreference = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
+$buildOutput = & (Join-Path $env:CIQ_HOME "bin\monkeyc.bat") `
     -f (Join-Path $ProjectRoot "monkey.jungle") `
     -d $Device `
     -o $outFile `
-    -y $DeveloperKey
+    -y $DeveloperKey 2>&1
+$buildExitCode = $LASTEXITCODE
+$ErrorActionPreference = $oldErrorActionPreference
+
+$buildOutput | ForEach-Object { Write-Host $_ }
+
+if ($buildExitCode -ne 0 -or ($buildOutput -match "ERROR:")) {
+    throw "Connect IQ build failed for $Device."
+}
+
+if (-not (Test-Path $outFile -PathType Leaf)) {
+    throw "Connect IQ build did not create output: $outFile"
+}
 
 Write-Host "Build output: $outFile"
