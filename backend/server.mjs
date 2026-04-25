@@ -21,6 +21,10 @@ function nowIso() {
   return new Date().toISOString();
 }
 
+function nowMs() {
+  return Number(process.env.SCL_NOW_MS || Date.now());
+}
+
 function mapValues(map) {
   return Array.from(map.values());
 }
@@ -37,7 +41,7 @@ function seedGroup(groupId = defaultGroupId) {
     id: groupId,
     name: "Saturday Han River",
     createdAt: nowIso(),
-    expiresAt: new Date(Date.now() + 3 * 60 * 60 * 1000).toISOString(),
+    expiresAt: new Date(nowMs() + 3 * 60 * 60 * 1000).toISOString(),
     riders: new Map([
       ["rider-lee", {
         id: "rider-lee",
@@ -47,7 +51,7 @@ function seedGroup(groupId = defaultGroupId) {
         speedMps: 7.1,
         headingDeg: 84,
         source: "mobile-web",
-        updatedAt: Date.now() - 14000
+        updatedAt: nowMs() - 14000
       }],
       ["rider-kim", {
         id: "rider-kim",
@@ -57,7 +61,7 @@ function seedGroup(groupId = defaultGroupId) {
         speedMps: 6.4,
         headingDeg: 260,
         source: "garmin-phone-bridge",
-        updatedAt: Date.now() - 42000
+        updatedAt: nowMs() - 42000
       }],
       ["rider-park", {
         id: "rider-park",
@@ -67,7 +71,7 @@ function seedGroup(groupId = defaultGroupId) {
         speedMps: 5.1,
         headingDeg: 35,
         source: "mobile-web",
-        updatedAt: Date.now() - 180000
+        updatedAt: nowMs() - 180000
       }]
     ]),
     viewKey: groupId === defaultGroupId ? "mockviewkey" : randomId("view"),
@@ -212,6 +216,44 @@ function randomId(prefix) {
   return `${prefix}${Math.random().toString(36).slice(2, 10)}${Date.now().toString(36).slice(-4)}`;
 }
 
+function isExpired(value) {
+  return value && Date.parse(value) <= nowMs();
+}
+
+function isDefaultGroupId(groupId) {
+  return normalizeGroupId(groupId) === defaultGroupId;
+}
+
+function getGroup(groupId, options = {}) {
+  const normalized = normalizeGroupId(groupId || defaultGroupId);
+  if (groups.has(normalized)) return groups.get(normalized);
+  if (options.allowSeed || isDefaultGroupId(normalized)) return seedGroup(normalized);
+  return null;
+}
+
+async function cleanupExpired() {
+  var removedGroups = 0;
+  var removedSessions = 0;
+  for (const [id, group] of groups.entries()) {
+    if (id !== defaultGroupId && isExpired(group.expiresAt)) {
+      groups.delete(id);
+      removedGroups += 1;
+      continue;
+    }
+
+    for (const [sessionId, session] of group.sessions.entries()) {
+      if (isExpired(session.expiresAt)) {
+        group.sessions.delete(sessionId);
+        removedSessions += 1;
+      }
+    }
+  }
+  if (removedGroups > 0 || removedSessions > 0) {
+    await saveStore();
+  }
+  return { removedGroups, removedSessions };
+}
+
 function json(res, status, body) {
   const payload = JSON.stringify(body);
   res.writeHead(status, {
@@ -243,7 +285,7 @@ function riderDto(rider) {
     lon: rider.lon,
     speedMps: rider.speedMps,
     headingDeg: rider.headingDeg,
-    ageSeconds: Math.max(0, Math.round((Date.now() - rider.updatedAt) / 1000)),
+    ageSeconds: Math.max(0, Math.round((nowMs() - rider.updatedAt) / 1000)),
     source: rider.source
   };
 }
@@ -323,19 +365,35 @@ async function handleApi(req, res, url) {
   }
 
   if (req.method === "GET" && url.pathname === "/health") {
-    json(res, 200, { ok: true, time: nowIso() });
+    json(res, 200, {
+      ok: true,
+      time: nowIso(),
+      store: {
+        driver: storeDriver,
+        path: storePath,
+        groups: groups.size,
+        writable: true,
+        schemaVersion: 1
+      }
+    });
+    return;
+  }
+
+  if (req.method === "POST" && url.pathname === "/v1/scl/admin/cleanup") {
+    const result = await cleanupExpired();
+    json(res, 200, { status: "ok", ...result });
     return;
   }
 
   if (req.method === "POST" && url.pathname === "/v1/scl/groups") {
     const body = await readJson(req);
     const groupId = randomId("group");
-    const durationMinutes = Math.min(Math.max(Number(body.durationMinutes || 240), 60), 720);
+    const durationMinutes = Math.min(Math.max(Number(body.durationMinutes || 240), 1), 720);
     const group = {
       id: groupId,
       name: String(body.groupName || "Ride Group").slice(0, 40),
       createdAt: nowIso(),
-      expiresAt: new Date(Date.now() + durationMinutes * 60 * 1000).toISOString(),
+      expiresAt: new Date(nowMs() + durationMinutes * 60 * 1000).toISOString(),
       riders: new Map(),
       viewKey: randomId("view"),
       shareKey: randomId("share"),
@@ -360,7 +418,15 @@ async function handleApi(req, res, url) {
 
   let params = routeMatch(url.pathname, "/v1/scl/groups/:groupId/invite");
   if (req.method === "GET" && params) {
-    const group = seedGroup(params.groupId);
+    const group = getGroup(params.groupId);
+    if (!group) {
+      error(res, 404, "GROUP_NOT_FOUND", "Group not found");
+      return;
+    }
+    if (!isDefaultGroupId(params.groupId) && isExpired(group.expiresAt)) {
+      error(res, 410, "GROUP_EXPIRED", "Group link expired");
+      return;
+    }
     const accessKey = requestAccessKey(req, url);
     if (!canView(group, accessKey)) {
       error(res, 401, "GROUP_ACCESS_REQUIRED", "Valid group access key is required");
@@ -378,7 +444,15 @@ async function handleApi(req, res, url) {
 
   params = routeMatch(url.pathname, "/v1/scl/groups/:groupId/locations");
   if (req.method === "GET" && params) {
-    const group = seedGroup(params.groupId);
+    const group = getGroup(params.groupId);
+    if (!group) {
+      error(res, 404, "GROUP_NOT_FOUND", "Group not found");
+      return;
+    }
+    if (!isDefaultGroupId(params.groupId) && isExpired(group.expiresAt)) {
+      error(res, 410, "GROUP_EXPIRED", "Group link expired");
+      return;
+    }
     if (!canView(group, requestAccessKey(req, url))) {
       error(res, 401, "GROUP_ACCESS_REQUIRED", "Valid group access key is required");
       return;
@@ -389,7 +463,15 @@ async function handleApi(req, res, url) {
 
   params = routeMatch(url.pathname, "/v1/scl/groups/:groupId/viewer");
   if (req.method === "GET" && params) {
-    const group = seedGroup(params.groupId);
+    const group = getGroup(params.groupId);
+    if (!group) {
+      error(res, 404, "GROUP_NOT_FOUND", "Group not found");
+      return;
+    }
+    if (!isDefaultGroupId(params.groupId) && isExpired(group.expiresAt)) {
+      error(res, 410, "GROUP_EXPIRED", "Group link expired");
+      return;
+    }
     if (!canView(group, requestAccessKey(req, url))) {
       error(res, 401, "GROUP_ACCESS_REQUIRED", "Valid group access key is required");
       return;
@@ -405,17 +487,25 @@ async function handleApi(req, res, url) {
   params = routeMatch(url.pathname, "/v1/scl/groups/:groupId/share-session");
   if (req.method === "POST" && params) {
     const body = await readJson(req);
-    const group = seedGroup(params.groupId);
+    const group = getGroup(params.groupId);
+    if (!group) {
+      error(res, 404, "GROUP_NOT_FOUND", "Group not found");
+      return;
+    }
+    if (!isDefaultGroupId(params.groupId) && isExpired(group.expiresAt)) {
+      error(res, 410, "GROUP_EXPIRED", "Group link expired");
+      return;
+    }
     if (!canShare(group, requestAccessKey(req, url))) {
       error(res, 401, "GROUP_SHARE_REQUIRED", "Share access key is required");
       return;
     }
     const displayName = String(body.displayName || "Rider").slice(0, 24);
     const batteryMode = body.batteryMode === "battery_saver" ? "battery_saver" : "normal";
-    const durationMinutes = Math.min(Math.max(Number(body.durationMinutes || 180), 30), 360);
+    const durationMinutes = Math.min(Math.max(Number(body.durationMinutes || 180), 1), 360);
     const shareSessionId = randomId("session");
     const riderId = `mobile-${shareSessionId}`;
-    const expiresAt = new Date(Date.now() + durationMinutes * 60 * 1000).toISOString();
+    const expiresAt = new Date(nowMs() + durationMinutes * 60 * 1000).toISOString();
     group.sessions.set(shareSessionId, { shareSessionId, riderId, displayName, batteryMode, expiresAt });
     await saveStore();
     json(res, 201, {
@@ -441,9 +531,29 @@ async function handleApi(req, res, url) {
       return;
     }
 
-    const group = seedGroup(groupId);
-    if (body.shareSessionId && !group.sessions.has(String(body.shareSessionId))) {
-      error(res, 401, "SHARE_SESSION_INVALID", "Share session is invalid");
+    const group = getGroup(groupId);
+    if (!group) {
+      error(res, 404, "GROUP_NOT_FOUND", "Group not found");
+      return;
+    }
+    if (!isDefaultGroupId(groupId) && isExpired(group.expiresAt)) {
+      error(res, 410, "GROUP_EXPIRED", "Group link expired");
+      return;
+    }
+    if (body.shareSessionId) {
+      const session = group.sessions.get(String(body.shareSessionId));
+      if (!session) {
+        error(res, 401, "SHARE_SESSION_INVALID", "Share session is invalid");
+        return;
+      }
+      if (isExpired(session.expiresAt)) {
+        group.sessions.delete(String(body.shareSessionId));
+        await saveStore();
+        error(res, 410, "SHARE_SESSION_EXPIRED", "Share session expired");
+        return;
+      }
+    } else if (!isDefaultGroupId(groupId)) {
+      error(res, 401, "SHARE_SESSION_REQUIRED", "Share session is required");
       return;
     }
     group.riders.set(riderId, {
@@ -454,7 +564,7 @@ async function handleApi(req, res, url) {
       speedMps: Number(location.speedMps || 0),
       headingDeg: Number(location.headingDegrees || 0),
       source: String(body.source || "mobile-web"),
-      updatedAt: Date.now()
+      updatedAt: nowMs()
     });
     await saveStore();
 

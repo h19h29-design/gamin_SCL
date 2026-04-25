@@ -164,6 +164,25 @@ POST /v1/scl/groups/{groupId}/share-session
 }
 ```
 
+주요 오류 코드:
+
+- `GROUP_NOT_FOUND`: 실제 그룹이 존재하지 않음
+- `GROUP_EXPIRED`: 그룹 만료
+- `GROUP_ACCESS_REQUIRED`: 보기 access key 누락 또는 불일치
+- `GROUP_SHARE_REQUIRED`: 공유 access key 누락 또는 불일치
+- `SHARE_SESSION_REQUIRED`: 운영 그룹 위치 업로드에 공유 세션 없음
+- `SHARE_SESSION_INVALID`: 공유 세션 식별자 불일치
+- `SHARE_SESSION_EXPIRED`: 공유 세션 만료
+- `LOCATION_REQUIRED`: 위치 좌표 누락
+
+## 운영 정리
+
+```http
+POST /v1/scl/admin/cleanup
+```
+
+만료된 그룹과 공유 세션을 저장소에서 제거한다. 현재 MVP에서는 로컬 검증용 엔드포인트이며, 운영 배포 전에는 관리자 인증으로 보호해야 한다.
+
 ## 보안 원칙
 
 - 운영 API URL, 토큰, 사용자 ID, device ID는 저장소에 하드코딩하지 않는다.
@@ -193,6 +212,7 @@ POST /v1/scl/groups/{groupId}/share-session
 - `POST /v1/scl/groups/mockhanriver/share-session?key=mocksharekey`
 - `POST /v1/scl/location-sync`
 - `GET /v1/scl/groups/mockhanriver/locations?key=mockviewkey`
+- `POST /v1/scl/admin/cleanup`
 
 자동 검증:
 

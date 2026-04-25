@@ -30,6 +30,7 @@
 - `package.json`, `Dockerfile`, `.env.example` 배포 후보 설정 추가
 - 배포 설정 검증 스크립트 추가
 - 기본 API 저장소를 SQLite `data/scl-store.db`로 전환
+- 그룹 만료, 공유 세션 만료, 만료 데이터 cleanup 흐름 추가
 
 ### 변경
 
@@ -45,6 +46,7 @@
 - 검증용 API 저장소를 `build/api-validation-store.json`으로 분리
 - `run-harness.ps1`에 선택적 `-WithSimulator` 단계를 추가
 - `run-harness.ps1`가 배포 후보 설정을 기본 검증하도록 변경
+- 실제 그룹 조회에서 없는 groupId를 자동 생성하지 않도록 변경
 
 ### 수정
 
@@ -65,6 +67,7 @@
 - 시뮬레이터가 실행 중이 아닐 때 smoke 스크립트가 명확한 안내를 출력하도록 처리
 - API 서버가 `HOST`, `PORT`, `SCL_DATA_PATH` 환경 변수를 사용하도록 보강
 - SDK 빌드 스크립트가 Garmin `monkeyc.bat`의 1GB 초기 heap 대신 낮은 Java heap으로 Monkeybrains를 직접 실행하도록 변경
+- health 응답에 저장소 driver/schema/group 상태를 포함하도록 보강
 
 ### 알려진 이슈
 

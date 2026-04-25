@@ -29,6 +29,8 @@ PowerShell에서 실행한다.
 - 로컬 API health/viewer/share-session/location-sync 흐름
 - 그룹 생성/초대 링크/access key 실패 흐름
 - SQLite API 서버 재시작 후 그룹 저장소 유지 흐름
+- 알 수 없는 그룹 404, 만료 그룹 410, 만료 공유 세션 410 흐름
+- 만료 그룹/세션 cleanup 흐름
 - `package.json`, `Dockerfile`, `.env.example` 배포 후보 설정
 - 비밀값 하드코딩 패턴
 

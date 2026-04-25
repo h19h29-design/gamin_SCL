@@ -70,6 +70,10 @@ monkeydo build\garmin-scl-edge840.prg edge840
   - share session
   - location upload
   - group locations
+  - unknown group rejection
+  - expired group rejection
+  - expired share session rejection
+  - cleanup expired data
 - 반복 실행 3회 통과
 - 반복 실행 10회 통과
 - JDK 21 설치 및 Java 경로 탐지 성공
@@ -95,6 +99,7 @@ monkeydo build\garmin-scl-edge840.prg edge840
 - 배포 후보 설정 검증 통과
 - SQLite 저장소 전환 후 API 재시작 유지 검증 통과
 - 낮은 Java heap 빌드 경로로 Edge 840 SDK 빌드 통과
+- 그룹 만료, 공유 세션 만료, cleanup 검증 통과
 
 ### Fixture Coverage
 
@@ -132,3 +137,4 @@ monkeydo build\garmin-scl-edge840.prg edge840
 - `scripts/smoke-simulator.ps1`로 simulator가 실행 중일 때 `monkeydo` smoke와 최근 로그 패턴 검사를 수행할 수 있게 했다.
 - `package.json`, `Dockerfile`, `.env.example`와 `scripts/validate-deploy-config.ps1`를 추가해 단일 Node/Docker 배포 후보를 검증했다.
 - 기본 저장소를 SQLite로 바꾸고, Garmin SDK 빌드의 1GB 초기 heap 문제를 `build-ciq.ps1`에서 우회했다.
+- 실제 그룹 조회의 자동 생성 경로를 막고 만료/cleanup 상태 코드를 하네스에서 검증했다.

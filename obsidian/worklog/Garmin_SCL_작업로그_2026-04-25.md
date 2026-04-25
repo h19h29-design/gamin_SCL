@@ -283,3 +283,34 @@
   - 1차 대상 6개 Edge 전체 SDK 재빌드
 - 버전/배포 메모:
   - 0.2.0-alpha에 SQLite 저장소와 낮은 heap SDK 빌드 경로 포함
+
+---
+
+# Garmin SCL 작업 로그
+- 작업일시: 2026-04-25 오후
+- 브랜치: codex/garmin-scl-mvp
+- 목표: 배포 전 만료/정리/헬스체크 상태 보강
+- 이번에 바꾼 것:
+  - 실제 그룹 조회에서 없는 groupId 자동 생성을 차단
+  - 그룹 만료 시 `GROUP_EXPIRED` 410 응답 처리
+  - 공유 세션 만료 시 `SHARE_SESSION_EXPIRED` 410 응답 처리
+  - 운영 그룹 위치 업로드에 공유 세션 요구
+  - `POST /v1/scl/admin/cleanup`으로 만료 그룹/세션 정리
+  - `/health` 응답에 저장소 driver/schema/group 상태 포함
+  - API 검증 스크립트에 unknown group, expired group, expired session, cleanup 검증 추가
+- 주요 파일:
+  - backend/server.mjs
+  - scripts/validate-api.ps1
+  - docs/api-contracts.md
+  - docs/testing.md
+- 테스트 결과:
+  - `.\scripts\run-harness.ps1` 통과
+  - `.\scripts\run-harness.ps1 -WithSdk -Device edge840` 통과
+- 문제/리스크:
+  - cleanup 엔드포인트는 MVP 검증용이며 운영 배포 전 관리자 인증 필요
+  - `SCL_NOW_MS`는 테스트용 시간 주입이며 운영 설정에 사용하지 않음
+- 다음 할 일:
+  - 릴리스 게이트 스크립트 작성
+  - 1차 대상 6개 Edge 전체 SDK 재빌드
+- 버전/배포 메모:
+  - 0.2.0-alpha에 만료/cleanup 상태 코드 검증 포함
