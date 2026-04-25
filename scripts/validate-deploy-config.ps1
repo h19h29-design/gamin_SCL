@@ -24,7 +24,7 @@ if (-not $package.engines.node) {
 }
 
 $dockerfile = Get-Content $dockerfilePath -Raw
-foreach ($needle in @("node:24-alpine", "HOST=0.0.0.0", "SCL_DATA_PATH=/data/scl-store.json", "COPY backend", "COPY webapp", "CMD [""npm"", ""start""]")) {
+foreach ($needle in @("node:24-alpine", "HOST=0.0.0.0", "SCL_DATA_PATH=/data/scl-store.db", "COPY backend", "COPY webapp", "CMD [""npm"", ""start""]")) {
     if ($dockerfile -notmatch [regex]::Escape($needle)) {
         throw "Dockerfile missing deployment setting: $needle"
     }
@@ -38,7 +38,7 @@ foreach ($needle in @("HOST=", "PORT=", "SCL_DATA_PATH=")) {
 }
 
 $server = Get-Content $serverPath -Raw
-foreach ($needle in @("process.env.HOST", "process.env.PORT", "process.env.SCL_DATA_PATH")) {
+foreach ($needle in @("process.env.HOST", "process.env.PORT", "process.env.SCL_DATA_PATH", "node:sqlite")) {
     if ($server -notmatch [regex]::Escape($needle)) {
         throw "backend/server.mjs missing env usage: $needle"
     }

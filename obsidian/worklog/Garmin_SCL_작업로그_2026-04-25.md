@@ -252,3 +252,34 @@
 - 버전/배포 메모:
   - 0.2.0-alpha에 Node/Docker 배포 후보 설정 포함
   - 0.3.0-alpha는 preview 배포와 Device Simulator smoke 검증이 기준
+
+---
+
+# Garmin SCL 작업 로그
+- 작업일시: 2026-04-25 오후
+- 브랜치: codex/garmin-scl-mvp
+- 목표: 배포 전 저장소와 SDK 빌드 안정화
+- 이번에 바꾼 것:
+  - 기본 API 저장소를 `data/scl-store.db` SQLite로 전환
+  - `.json` 경로를 지정하면 기존 JSON 저장소 호환 모드 유지
+  - 하네스 검증 저장소를 `build/api-validation-store.db`로 변경
+  - Garmin SDK `monkeyc.bat`의 1GB 초기 heap 문제를 피하도록 `build-ciq.ps1`에서 Java Monkeybrains 클래스를 직접 실행
+  - 문서와 테스트 결과 갱신
+- 주요 파일:
+  - backend/server.mjs
+  - scripts/validate-api.ps1
+  - scripts/build-ciq.ps1
+  - Dockerfile
+  - .env.example
+  - docs/deployment.md
+- 테스트 결과:
+  - `.\scripts\run-harness.ps1` 통과
+  - `.\scripts\run-harness.ps1 -WithSdk -Device edge840` 통과
+- 문제/리스크:
+  - Node `node:sqlite`는 현재 환경에서 사용 가능하지만 실험 경고가 표시됨
+  - 운영 DB로 외부 관리형 DB를 쓸지는 배포 플랫폼 결정 후 재검토
+- 다음 할 일:
+  - 그룹 만료/세션 만료 정리 로직 추가
+  - 1차 대상 6개 Edge 전체 SDK 재빌드
+- 버전/배포 메모:
+  - 0.2.0-alpha에 SQLite 저장소와 낮은 heap SDK 빌드 경로 포함

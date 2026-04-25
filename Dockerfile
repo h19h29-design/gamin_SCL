@@ -4,7 +4,7 @@ WORKDIR /app
 ENV NODE_ENV=production
 ENV HOST=0.0.0.0
 ENV PORT=8787
-ENV SCL_DATA_PATH=/data/scl-store.json
+ENV SCL_DATA_PATH=/data/scl-store.db
 
 COPY package.json ./
 COPY backend ./backend

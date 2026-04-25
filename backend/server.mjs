@@ -1,6 +1,7 @@
 import { createServer } from "node:http";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -9,7 +10,8 @@ const projectRoot = path.resolve(__dirname, "..");
 const webRoot = path.join(projectRoot, "webapp");
 const port = Number(process.env.PORT || 8787);
 const host = process.env.HOST || "127.0.0.1";
-const storePath = process.env.SCL_DATA_PATH || path.join(projectRoot, "data", "scl-store.json");
+const storePath = process.env.SCL_DATA_PATH || path.join(projectRoot, "data", "scl-store.db");
+const storeDriver = process.env.SCL_STORE_DRIVER || (storePath.endsWith(".json") ? "json" : "sqlite");
 
 const groups = new Map();
 const defaultGroupId = "mockhanriver";
@@ -106,6 +108,11 @@ function hydrateGroup(record) {
 }
 
 async function loadStore() {
+  if (storeDriver === "sqlite") {
+    await loadSqliteStore();
+    return;
+  }
+
   if (!existsSync(storePath)) return;
   const payload = JSON.parse(await readFile(storePath, "utf8"));
   for (const record of payload.groups || []) {
@@ -116,6 +123,11 @@ async function loadStore() {
 }
 
 async function saveStore() {
+  if (storeDriver === "sqlite") {
+    await saveSqliteStore();
+    return;
+  }
+
   await mkdir(path.dirname(storePath), { recursive: true });
   const payload = {
     schemaVersion: 1,
@@ -123,6 +135,77 @@ async function saveStore() {
     groups: Array.from(groups.values()).map(serializeGroup)
   };
   await writeFile(storePath, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
+}
+
+async function openSqlite() {
+  await mkdir(path.dirname(storePath), { recursive: true });
+  const db = new DatabaseSync(storePath);
+  db.exec(`
+    PRAGMA journal_mode = WAL;
+    CREATE TABLE IF NOT EXISTS groups (
+      id TEXT PRIMARY KEY,
+      payload TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS metadata (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL
+    );
+  `);
+  return db;
+}
+
+async function loadSqliteStore() {
+  if (!existsSync(storePath)) return;
+  const db = await openSqlite();
+  try {
+    const rows = db.prepare("SELECT payload FROM groups").all();
+    for (const row of rows) {
+      const record = JSON.parse(row.payload);
+      if (record.id) {
+        groups.set(record.id, hydrateGroup(record));
+      }
+    }
+  } finally {
+    db.close();
+  }
+}
+
+async function saveSqliteStore() {
+  const db = await openSqlite();
+  try {
+    const upsert = db.prepare(`
+      INSERT INTO groups (id, payload, updated_at)
+      VALUES (?, ?, ?)
+      ON CONFLICT(id) DO UPDATE SET
+        payload = excluded.payload,
+        updated_at = excluded.updated_at
+    `);
+    const remove = db.prepare("DELETE FROM groups WHERE id = ?");
+    const existing = new Set(db.prepare("SELECT id FROM groups").all().map((row) => row.id));
+    const savedAt = nowIso();
+    db.exec("BEGIN");
+    try {
+      for (const group of groups.values()) {
+        existing.delete(group.id);
+        upsert.run(group.id, JSON.stringify(serializeGroup(group)), savedAt);
+      }
+      for (const id of existing) {
+        remove.run(id);
+      }
+      db.prepare(`
+        INSERT INTO metadata (key, value)
+        VALUES ('savedAt', ?)
+        ON CONFLICT(key) DO UPDATE SET value = excluded.value
+      `).run(savedAt);
+      db.exec("COMMIT");
+    } catch (err) {
+      db.exec("ROLLBACK");
+      throw err;
+    }
+  } finally {
+    db.close();
+  }
 }
 
 function randomId(prefix) {

@@ -29,6 +29,7 @@
 - Connect IQ Device Simulator smoke 스크립트 추가
 - `package.json`, `Dockerfile`, `.env.example` 배포 후보 설정 추가
 - 배포 설정 검증 스크립트 추가
+- 기본 API 저장소를 SQLite `data/scl-store.db`로 전환
 
 ### 변경
 
@@ -63,6 +64,7 @@
 - 공유 세션 업로드에 `shareSessionId`를 포함하도록 모바일 웹앱 보강
 - 시뮬레이터가 실행 중이 아닐 때 smoke 스크립트가 명확한 안내를 출력하도록 처리
 - API 서버가 `HOST`, `PORT`, `SCL_DATA_PATH` 환경 변수를 사용하도록 보강
+- SDK 빌드 스크립트가 Garmin `monkeyc.bat`의 1GB 초기 heap 대신 낮은 Java heap으로 Monkeybrains를 직접 실행하도록 변경
 
 ### 알려진 이슈
 

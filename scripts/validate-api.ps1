@@ -10,11 +10,16 @@ $viewKey = "mockviewkey"
 $shareKey = "mocksharekey"
 $outLog = Join-Path $ProjectRoot "build\api-server.out.log"
 $errLog = Join-Path $ProjectRoot "build\api-server.err.log"
-$storePath = Join-Path $ProjectRoot "build\api-validation-store.json"
+$storePath = Join-Path $ProjectRoot "build\api-validation-store.db"
 $serverScript = Join-Path $ProjectRoot "backend\server.mjs"
 New-Item -ItemType Directory -Force -Path (Join-Path $ProjectRoot "build") | Out-Null
 if (Test-Path $storePath) {
     Remove-Item -LiteralPath $storePath -Force
+}
+foreach ($sidecar in @("$storePath-shm", "$storePath-wal")) {
+    if (Test-Path $sidecar) {
+        Remove-Item -LiteralPath $sidecar -Force
+    }
 }
 
 function Start-ApiServer {

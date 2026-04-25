@@ -1,7 +1,8 @@
 param(
     [string]$Device = "edge840",
     [string]$OutputDir = "build",
-    [string]$DeveloperKey = ""
+    [string]$DeveloperKey = "",
+    [string]$JavaMaxHeap = "512m"
 )
 
 $ErrorActionPreference = "Stop"
@@ -46,7 +47,16 @@ $outFile = Join-Path $outDir "garmin-scl-$Device.prg"
 
 $oldErrorActionPreference = $ErrorActionPreference
 $ErrorActionPreference = "Continue"
-$buildOutput = & (Join-Path $env:CIQ_HOME "bin\monkeyc.bat") `
+$javaExe = Join-Path $env:JAVA_HOME "bin\java.exe"
+$monkeybrainsJar = Join-Path $env:CIQ_HOME "bin\monkeybrains.jar"
+$buildOutput = & $javaExe `
+    "-Xms64m" `
+    "-Xmx$JavaMaxHeap" `
+    "-Dfile.encoding=UTF-8" `
+    "-Dapple.awt.UIElement=true" `
+    "-cp" `
+    $monkeybrainsJar `
+    "com.garmin.monkeybrains.Monkeybrains" `
     -f (Join-Path $ProjectRoot "monkey.jungle") `
     -d $Device `
     -o $outFile `

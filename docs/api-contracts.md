@@ -182,7 +182,7 @@ POST /v1/scl/groups/{groupId}/share-session
 .\scripts\start-api.ps1
 ```
 
-로컬 API는 기본적으로 `data/scl-store.json`에 그룹, 초대 key, 공유 세션, 최근 rider 위치를 저장한다. 이 파일에는 위치와 접근 key가 들어갈 수 있으므로 `.gitignore`에 포함한다. 하네스는 사용자 데이터와 섞이지 않도록 `build/api-validation-store.json`을 임시 저장소로 사용한다.
+로컬 API는 기본적으로 SQLite 파일인 `data/scl-store.db`에 그룹, 초대 key, 공유 세션, 최근 rider 위치를 저장한다. `.json` 확장자를 지정하면 이전 JSON 저장소 호환 모드로 동작한다. 저장 파일에는 위치와 접근 key가 들어갈 수 있으므로 `.gitignore`에 포함한다. 하네스는 사용자 데이터와 섞이지 않도록 `build/api-validation-store.db`를 임시 저장소로 사용한다.
 
 검증되는 엔드포인트:
 

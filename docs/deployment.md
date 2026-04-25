@@ -7,13 +7,13 @@ Garmin SCL MVP 서버는 현재 Node 내장 모듈만 사용한다. `backend/ser
 ```powershell
 $env:HOST = "0.0.0.0"
 $env:PORT = "8787"
-$env:SCL_DATA_PATH = "data/scl-store.json"
+$env:SCL_DATA_PATH = "data/scl-store.db"
 npm start
 ```
 
 - `HOST`: 로컬 개발은 `127.0.0.1`, 컨테이너/호스팅은 `0.0.0.0`
 - `PORT`: 플랫폼이 주입하는 포트를 우선 사용
-- `SCL_DATA_PATH`: 그룹, 초대 key, 공유 세션, 최근 위치 저장 파일
+- `SCL_DATA_PATH`: 그룹, 초대 key, 공유 세션, 최근 위치 저장 파일. 기본값은 SQLite DB인 `data/scl-store.db`다. `.json` 확장자를 지정하면 이전 JSON 저장소 호환 모드로 동작한다.
 
 ## Docker 실행 후보
 
@@ -22,7 +22,7 @@ docker build -t garmin-scl:0.2.0-alpha .
 docker run --rm -p 8787:8787 -v ${PWD}\data:/data garmin-scl:0.2.0-alpha
 ```
 
-`data/scl-store.json`에는 access key와 위치 데이터가 포함될 수 있으므로 커밋하지 않는다.
+`data/scl-store.db`에는 access key와 위치 데이터가 포함될 수 있으므로 커밋하지 않는다.
 
 ## 검증
 

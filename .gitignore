@@ -1,5 +1,7 @@
 build/
 data/*.json
+data/*.db
+data/*.db-*
 *.log
 *.prg
 *.iq

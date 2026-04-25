@@ -28,7 +28,7 @@ PowerShell에서 실행한다.
 - 모바일 웹 보기 전용/위치 공유 흐름
 - 로컬 API health/viewer/share-session/location-sync 흐름
 - 그룹 생성/초대 링크/access key 실패 흐름
-- API 서버 재시작 후 그룹 저장소 유지 흐름
+- SQLite API 서버 재시작 후 그룹 저장소 유지 흐름
 - `package.json`, `Dockerfile`, `.env.example` 배포 후보 설정
 - 비밀값 하드코딩 패턴
 
@@ -73,6 +73,8 @@ SDK가 설치된 뒤 빌드만 직접 실행:
 ```powershell
 .\scripts\build-ciq.ps1 -Device edge840 -DeveloperKey "C:\path\to\developer_key.der"
 ```
+
+`build-ciq.ps1`는 Garmin SDK의 기본 `monkeyc.bat`가 1GB 초기 heap을 잡는 문제를 피하기 위해 Monkeybrains Java 클래스를 직접 실행하고 기본 heap을 `-Xms64m -Xmx512m`으로 제한한다.
 
 릴리스 후보에서는 가능한 경우 아래 대상 기기를 모두 빌드한다.
 

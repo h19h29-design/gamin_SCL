@@ -44,7 +44,7 @@ http://127.0.0.1:8787/?group=mockhanriver&key=mockviewkey
 
 Garmin 데이터필드의 `SCL API base URL` 설정에 운영 또는 로컬 터널 URL을 입력하면 API 조회를 우선 사용합니다. 함께 `SCL group ID`와 `SCL group access key`를 넣으면 해당 그룹 위치를 조회합니다. 이 값을 비워 두면 mock fixture로 동작하므로 서버 없이도 지도 모드와 특정인 거리 모드를 검증할 수 있습니다.
 
-웹앱에서 새 그룹을 만들면 초대 링크, 위치 공유 링크, Garmin 설정값이 표시됩니다. 로컬 API는 기본적으로 `data/scl-store.json`에 그룹/세션을 저장하며 이 파일은 커밋하지 않습니다.
+웹앱에서 새 그룹을 만들면 초대 링크, 위치 공유 링크, Garmin 설정값이 표시됩니다. 로컬 API는 기본적으로 SQLite 파일인 `data/scl-store.db`에 그룹/세션을 저장하며 이 파일은 커밋하지 않습니다.
 
 반복 검증:
 

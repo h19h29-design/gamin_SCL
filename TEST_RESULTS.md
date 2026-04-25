@@ -93,6 +93,8 @@ monkeydo build\garmin-scl-edge840.prg edge840
 - `smoke-simulator.ps1` 구문 검증 통과
 - 시뮬레이터 미실행 상태에서 `smoke-simulator.ps1`가 실행 안내 메시지로 종료됨 확인
 - 배포 후보 설정 검증 통과
+- SQLite 저장소 전환 후 API 재시작 유지 검증 통과
+- 낮은 Java heap 빌드 경로로 Edge 840 SDK 빌드 통과
 
 ### Fixture Coverage
 
@@ -129,3 +131,4 @@ monkeydo build\garmin-scl-edge840.prg edge840
 - 로컬 API 저장소를 `data/scl-store.json` 기본값으로 추가하고 검증에서는 `build/api-validation-store.json`을 사용하도록 분리했다.
 - `scripts/smoke-simulator.ps1`로 simulator가 실행 중일 때 `monkeydo` smoke와 최근 로그 패턴 검사를 수행할 수 있게 했다.
 - `package.json`, `Dockerfile`, `.env.example`와 `scripts/validate-deploy-config.ps1`를 추가해 단일 Node/Docker 배포 후보를 검증했다.
+- 기본 저장소를 SQLite로 바꾸고, Garmin SDK 빌드의 1GB 초기 heap 문제를 `build-ciq.ps1`에서 우회했다.
