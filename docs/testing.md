@@ -8,6 +8,12 @@ PowerShell에서 실행한다.
 .\scripts\run-harness.ps1
 ```
 
+릴리스 후보 검증:
+
+```powershell
+.\scripts\validate-release.ps1
+```
+
 반복 실행:
 
 ```powershell

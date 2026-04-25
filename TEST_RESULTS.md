@@ -42,6 +42,7 @@
 .\scripts\run-harness.ps1 -WithSdk -Device edge840
 .\scripts\smoke-simulator.ps1 -Device edge840 -DurationSeconds 1
 .\scripts\validate-deploy-config.ps1
+.\scripts\validate-release.ps1
 foreach ($device in @("edge540", "edge840", "edge1040", "edge1050", "edge550", "edge850")) {
     .\scripts\run-harness.ps1 -WithSdk -Device $device
 }
@@ -100,6 +101,9 @@ monkeydo build\garmin-scl-edge840.prg edge840
 - SQLite 저장소 전환 후 API 재시작 유지 검증 통과
 - 낮은 Java heap 빌드 경로로 Edge 840 SDK 빌드 통과
 - 그룹 만료, 공유 세션 만료, cleanup 검증 통과
+- 릴리스 후보 검증 스크립트 통과
+- `.\scripts\validate-release.ps1 -WithSdk` 통과
+- 릴리스 게이트 기준 Edge 540/840/1040/1050/550/850 전체 SDK 빌드 통과
 
 ### Fixture Coverage
 

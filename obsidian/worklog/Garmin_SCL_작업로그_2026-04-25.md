@@ -314,3 +314,36 @@
   - 1차 대상 6개 Edge 전체 SDK 재빌드
 - 버전/배포 메모:
   - 0.2.0-alpha에 만료/cleanup 상태 코드 검증 포함
+
+---
+
+# Garmin SCL 작업 로그
+- 작업일시: 2026-04-25 오후
+- 브랜치: codex/garmin-scl-mvp
+- 목표: 배포 전 릴리스 게이트 작성 및 전체 SDK 검증
+- 이번에 바꾼 것:
+  - `scripts/validate-release.ps1` 추가
+  - 릴리스 후보 필수 문서, 배포 설정, 다운로드 산출물 존재 검증 추가
+  - `package.json`에 `validate:release` 스크립트 추가
+  - Node 요구 버전을 `>=24`로 정렬
+  - README, 테스트 문서, CHANGELOG, 릴리스 노트 갱신
+- 주요 파일:
+  - scripts/validate-release.ps1
+  - package.json
+  - scripts/validate-deploy-config.ps1
+  - README.md
+  - docs/testing.md
+  - TEST_RESULTS.md
+- 테스트 결과:
+  - `.\scripts\validate-release.ps1` 통과
+  - `.\scripts\validate-release.ps1 -WithSdk` 통과
+  - Edge 540/840/1040/1050/550/850 전체 SDK 빌드 통과
+- 문제/리스크:
+  - Device Simulator 실제 화면 smoke는 simulator 수동 실행 후 별도 필요
+  - 실제 클라우드 preview 배포와 HTTPS 검증은 아직 미실행
+- 다음 할 일:
+  - preview 배포 플랫폼 선택 및 배포 실행
+  - simulator 수동 실행 후 `-WithSimulator` 릴리스 게이트 확인
+- 버전/배포 메모:
+  - 0.2.0-alpha는 배포 전 코딩 게이트 기준 통과
+  - 남은 것은 배포 실행과 실기기/시뮬레이터 화면 확인

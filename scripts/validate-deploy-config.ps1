@@ -19,8 +19,8 @@ $package = Get-Content $packagePath -Raw | ConvertFrom-Json
 if ($package.scripts.start -ne "node backend/server.mjs") {
     throw "package.json start script must run backend/server.mjs."
 }
-if (-not $package.engines.node) {
-    throw "package.json must declare a Node engine."
+if ($package.engines.node -ne ">=24") {
+    throw "package.json must require Node >=24 because node:sqlite is used."
 }
 
 $dockerfile = Get-Content $dockerfilePath -Raw

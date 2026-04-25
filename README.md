@@ -113,6 +113,18 @@ docs/
 
 최근 실행 결과는 [TEST_RESULTS.md](./TEST_RESULTS.md)에 기록합니다.
 
+릴리스 후보 게이트:
+
+```powershell
+.\scripts\validate-release.ps1
+```
+
+SDK 전체 빌드까지 포함하려면:
+
+```powershell
+.\scripts\validate-release.ps1 -WithSdk
+```
+
 ## 현재 버전
 
 현재 목표 버전은 `0.2.0-alpha`입니다. 지도 모드와 특정인 거리 모드가 mock 기준으로 검증되는 MVP 구조를 의미합니다.
