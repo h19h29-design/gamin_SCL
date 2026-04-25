@@ -11,6 +11,9 @@
   - fixture schema 검증을 caseId, 중복 rider, 좌표/속도/heading/age 범위, retry 규약까지 확장
   - no phone, server error, stale rider, friends hidden, display off fixture 추가
   - SDK 탐지 스크립트 추가
+  - JDK 21 설치
+  - Garmin SDK Manager 다운로드 및 압축 해제
+  - Java/SDK 경로 자동 탐지 스크립트와 빌드 스크립트 추가
   - 테스트 문서, 릴리스 절차, CHANGELOG, 릴리스 노트, 테스트 결과 갱신
 - 주요 파일:
   - manifest.xml
@@ -19,6 +22,9 @@
   - scripts/validate-fixtures.ps1
   - scripts/validate-scenarios.ps1
   - scripts/check-sdk.ps1
+  - scripts/resolve-ciq-env.ps1
+  - scripts/build-ciq.ps1
+  - docs/sdk-setup.md
   - fixtures/group-location/*.json
   - docs/testing.md
   - docs/release-process.md
@@ -26,13 +32,17 @@
   - CHANGELOG.md
 - 테스트 결과:
   - `.\scripts\run-harness.ps1` 통과
+  - `.\scripts\run-harness.ps1 -Repeat 10` 통과
   - `.\scripts\check-sdk.ps1` 실행 결과 Connect IQ SDK 미발견
+  - JDK 21 탐지 성공
 - 문제/리스크:
   - SDK가 없어 `monkeyc` 실제 빌드는 아직 미실행
+  - SDK Manager는 GUI/로그인 기반이라 SDK와 device definitions 수동 설치 필요
   - Device Simulator 수동 검증 미실행
   - `WatchUi.DataField.initialize()` 호출 방식은 SDK 빌드에서 재확인 필요
 - 다음 할 일:
-  - Connect IQ SDK 설치 또는 `CIQ_HOME` 설정
+  - SDK Manager에서 Connect IQ SDK 설치 및 active SDK 지정
+  - Edge 540/840/1040/1050/550/850 device definitions 다운로드
   - `.\scripts\run-harness.ps1 -WithSdk -Device edge840` 실행
   - 6개 대상 기기별 SDK 빌드 확인
   - Edge 840 Device Simulator에서 화면/설정 persistence 확인

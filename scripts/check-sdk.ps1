@@ -4,6 +4,19 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+$resolved = & (Join-Path $ProjectRoot "scripts\resolve-ciq-env.ps1")
+if ($resolved.JavaFound) {
+    Write-Host "Java found: $($resolved.JavaHome)"
+}
+else {
+    Write-Host "Java not found. Install JDK 17+ or set JAVA_HOME."
+}
+
+if ($resolved.CiqFound) {
+    Write-Host "Connect IQ SDK found: $($resolved.CiqHome)"
+    exit 0
+}
+
 $candidates = @()
 if ($env:CIQ_HOME) {
     $candidates += $env:CIQ_HOME

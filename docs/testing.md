@@ -57,6 +57,18 @@ SDK 발견 여부만 확인:
 .\scripts\check-sdk.ps1
 ```
 
+Java/SDK 경로를 현재 PowerShell 세션에 반영하는 명령 출력:
+
+```powershell
+.\scripts\resolve-ciq-env.ps1 -EmitPowerShell
+```
+
+SDK가 설치된 뒤 빌드만 직접 실행:
+
+```powershell
+.\scripts\build-ciq.ps1 -Device edge840 -DeveloperKey "C:\path\to\developer_key.der"
+```
+
 릴리스 후보에서는 가능한 경우 아래 대상 기기를 모두 빌드한다.
 
 ```powershell

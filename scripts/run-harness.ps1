@@ -40,23 +40,7 @@ for ($i = 1; $i -le $Repeat; $i++) {
         }
 
         Invoke-Step "Connect IQ build" {
-            if (-not $env:CIQ_HOME) {
-                throw "CIQ_HOME is not set."
-            }
-
-            $monkeyc = Join-Path $env:CIQ_HOME "bin\monkeyc.bat"
-            if (-not (Test-Path $monkeyc -PathType Leaf)) {
-                throw "monkeyc.bat not found: $monkeyc"
-            }
-
-            $developerKey = Join-Path $ProjectRoot "developer_key.der"
-            if (-not (Test-Path $developerKey -PathType Leaf)) {
-                throw "developer_key.der is missing. Keep the Garmin developer key local only."
-            }
-
-            $buildDir = Join-Path $ProjectRoot "build"
-            New-Item -ItemType Directory -Force -Path $buildDir | Out-Null
-            & $monkeyc -f (Join-Path $ProjectRoot "monkey.jungle") -d $Device -o (Join-Path $buildDir "garmin-scl-$Device.prg") -y $developerKey
+            & (Join-Path $ProjectRoot "scripts/build-ciq.ps1") -Device $Device
         }
     }
 }

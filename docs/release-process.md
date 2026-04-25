@@ -10,6 +10,7 @@
 
 - `.\scripts\run-harness.ps1 -Repeat 10` 통과
 - `.\scripts\check-sdk.ps1`로 SDK 설치 여부 기록
+- `.\scripts\resolve-ciq-env.ps1`로 Java/SDK 경로 확인
 - 가능하면 6개 대상 기기별 SDK 빌드 통과
   - `edge540`
   - `edge840`

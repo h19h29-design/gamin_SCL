@@ -12,22 +12,28 @@
 - no phone, server error, stale rider, friends hidden, display off fixture 추가
 - PowerShell 정적 검증, fixture 검증, 시나리오 검증 하네스 추가
 - SDK 탐지 스크립트 추가
+- Java/Connect IQ SDK 경로 자동 탐지 스크립트 추가
+- Connect IQ 빌드 전용 PowerShell 스크립트 추가
+- SDK 준비 문서 추가
 
 ### 변경
 
 - 빈 저장소에서 `codex/garmin-scl-mvp` 브랜치 기반 MVP 작업 구조로 전환
 - 정적 검증이 resource XML, manifest entry, settings/property 참조, 런타임 문자열 인코딩을 검사하도록 강화
 - fixture 검증이 caseId, 중복 rider, 좌표/속도/heading/age 범위, retry 규약을 검사하도록 강화
+- `run-harness.ps1 -WithSdk`가 공통 빌드 스크립트를 사용하도록 변경
 
 ### 수정
 
 - GPS가 없을 때 mock 동기화가 `NO_GPS` 상태를 덮어쓰지 않도록 refresh guard 추가
 - 손상된 settings XML과 런타임 문자열을 빌드 안정성이 높은 ASCII 문자열로 정리
 - manifest에 `SclDataFieldApp` entry 속성 추가
+- 인코딩이 깨진 테스트/릴리스 문서를 한국어로 재작성
 
 ### 알려진 이슈
 
 - 현재 환경에 Garmin Connect IQ SDK가 없어 실제 `monkeyc` 빌드는 아직 검증하지 못함
+- JDK 21은 설치됐지만 SDK Manager에서 Connect IQ SDK와 device definitions 수동 설치가 아직 필요함
 - launcher icon은 MVP placeholder 상태이며 실제 스토어 제출용 자산으로 교체 필요
 - 실제 휴대폰 bridge/backend 구현체는 아직 mock 인터페이스 단계
 - 현재 세션에서 `D:` 드라이브와 Obsidian CLI가 확인되지 않아 작업로그는 `obsidian/worklog`와 다운로드 폴더에 우선 기록함
