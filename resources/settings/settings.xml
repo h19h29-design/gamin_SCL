@@ -25,4 +25,7 @@
             <listEntry value="4">No phone fixture</listEntry>
         </settingConfig>
     </setting>
+    <setting propertyKey="@Properties.apiBaseUrl" title="SCL API base URL">
+        <settingConfig type="url"/>
+    </setting>
 </settings>

@@ -20,6 +20,8 @@
 - 모바일 웹 정적 검증 스크립트 추가
 - 로컬 SCL API 서버 추가
 - API 검증 스크립트와 API 실행 스크립트 추가
+- Garmin Connect IQ `Communications.makeWebRequest()` 기반 그룹 위치 API 클라이언트 골격 추가
+- `apiBaseUrl` 설정과 API 미설정 시 mock fallback 구조 추가
 
 ### 변경
 
@@ -29,6 +31,8 @@
 - `run-harness.ps1 -WithSdk`가 공통 빌드 스크립트를 사용하도록 변경
 - 요구사항과 API 계약에 Wahoo/비Garmin 사용자의 모바일 웹 참여 흐름 반영
 - 모바일 웹앱이 mock 상수 대신 로컬 API를 fetch하도록 변경
+- Connect IQ 데이터필드 위치 공급자를 API 우선, mock fallback 구조로 변경
+- API base URL 설정 입력 타입을 실제 URL 입력이 가능한 `url`로 정리
 
 ### 수정
 
@@ -43,10 +47,12 @@
 - Edge 540/840/1040/1050/550/850 SDK 빌드 통과 결과 기록
 - 시뮬레이터 crash를 유발한 float bearing 정규화 로직 수정
 - Edge 840 시뮬레이터 smoke 실행에서 신규 crash log 없음 확인
+- API 요청 pending 상태가 오래 지속될 때 timeout 상태로 저하 처리되도록 보강
 
 ### 알려진 이슈
 
 - 1차 대상 기기 SDK 빌드는 통과했지만 Device Simulator 화면 검증은 아직 필요함
 - launcher icon은 MVP placeholder 상태이며 실제 스토어 제출용 자산으로 교체 필요
-- 실제 휴대폰 bridge/backend 구현체는 아직 mock 인터페이스 단계
-- 현재 세션에서 `D:` 드라이브와 Obsidian CLI가 확인되지 않아 작업로그는 `obsidian/worklog`와 다운로드 폴더에 우선 기록함
+- 운영 휴대폰 bridge/backend 구현체는 아직 로컬 API와 인터페이스 단계
+- 실제 API base URL, 인증, 그룹 생성/초대 흐름은 운영 서버 단계에서 추가 필요
+- 현재 세션에서 `D:\My_Digital_Brain\04_Inbox` 경로가 존재하지 않아 Obsidian CLI vault의 `04_Inbox`와 저장소/다운로드 폴더에 작업로그를 기록함

@@ -8,7 +8,7 @@ class SclDataFieldApp extends Application.AppBase {
     function getInitialView() {
         var appState = new AppState();
         var settings = new SettingsStore();
-        var provider = new MockGroupLocationClient();
+        var provider = new GroupLocationClient();
         return [ new SclDataFieldView(appState, settings, provider) ];
     }
 }

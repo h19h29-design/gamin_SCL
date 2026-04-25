@@ -66,3 +66,42 @@
 - 버전/배포 메모:
   - 현재 상태는 0.2.0-alpha mock RC에 가까워짐
   - 0.3.0-alpha 진입 조건은 SDK 빌드와 시뮬레이터 수동 검증
+
+---
+
+# Garmin SCL 작업 로그
+- 작업일시: 2026-04-25 오후
+- 브랜치: codex/garmin-scl-mvp
+- 목표: 실제 API 연결 골격을 Garmin 데이터필드까지 확장
+- 이번에 바꾼 것:
+  - `GroupLocationClient`를 추가해 API 우선, mock fallback 구조로 전환
+  - `SclApiClient`를 추가해 `Communications.makeWebRequest()`로 그룹 위치 API 조회
+  - `SCL API base URL` 설정을 추가하고 URL 입력 타입으로 정리
+  - API 요청 pending timeout, 서버 오류, empty, synced 상태 매핑 추가
+  - `Background` 권한을 manifest에 추가해 데이터필드 통신 사용 가능성을 반영
+  - README, CHANGELOG, API 문서, 테스트 결과, 릴리스 노트 갱신
+- 주요 파일:
+  - source/data/GroupLocationClient.mc
+  - source/data/SclApiClient.mc
+  - source/SclDataFieldApp.mc
+  - source/settings/SettingsModel.mc
+  - resources/settings/settings.xml
+  - resources/settings/properties.xml
+  - manifest.xml
+  - docs/api-contracts.md
+  - TEST_RESULTS.md
+  - CHANGELOG.md
+- 테스트 결과:
+  - `.\scripts\run-harness.ps1` 통과
+  - Edge 540/840/1040/1050/550/850 전체 `.\scripts\run-harness.ps1 -WithSdk` 통과
+- 문제/리스크:
+  - 실제 Garmin Connect Mobile 경유 네트워크 응답은 시뮬레이터/실기기에서 추가 확인 필요
+  - 운영 API 인증, 그룹 ID 주입, 초대 링크 생성은 다음 단계
+  - `D:\My_Digital_Brain\04_Inbox` 경로가 없어 Obsidian CLI vault의 `04_Inbox`에도 별도 기록
+- 다음 할 일:
+  - 로컬 API를 외부 접근 가능한 dev 터널 또는 배포 후보로 연결
+  - Garmin 설정 persistence와 API 호출 결과를 Device Simulator에서 화면 기준 확인
+  - 그룹 생성/초대/인증 최소 흐름 설계
+- 버전/배포 메모:
+  - 0.2.0-alpha 범위에 실제 API 연결 골격이 포함됨
+  - 0.3.0-alpha는 설정 persistence, 실 API 응답 smoke, 릴리스 체크리스트 안정화가 기준

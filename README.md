@@ -42,6 +42,8 @@ PowerShell에서 실행합니다.
 http://127.0.0.1:8787/?group=mock-hanriver
 ```
 
+Garmin 데이터필드의 `SCL API base URL` 설정에 운영 또는 로컬 터널 URL을 입력하면 API 조회를 우선 사용합니다. 이 값을 비워 두면 mock fixture로 동작하므로 서버 없이도 지도 모드와 특정인 거리 모드를 검증할 수 있습니다.
+
 반복 검증:
 
 ```powershell
@@ -100,9 +102,9 @@ docs/
 
 ## 다음 단계
 
-- 실제 Connect IQ SDK 빌드 오류 보정
+- 운영 API 인증과 그룹 생성/초대 흐름 추가
 - Garmin Device Simulator에서 Edge 840 기준 화면 확인
 - Edge 1050/550/850 대형 화면 메트릭 보정
-- 모바일 웹앱을 운영 backend API client로 교체
-- 휴대폰 bridge와 실제 backend API 계약 확정
+- 모바일 웹앱 배포 후보 환경 연결
+- 휴대폰 bridge와 실제 backend API 인증 계약 확정
 - 2차 출시에서 Edge 530/830/1030/130 계열 대응 검토

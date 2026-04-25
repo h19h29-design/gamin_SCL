@@ -27,6 +27,10 @@ POST /v1/scl/location-sync
 }
 ```
 
+Connect IQ 데이터필드는 `apiBaseUrl` 설정이 비어 있으면 mock fixture를 사용한다. `apiBaseUrl`이 설정되면 `Toybox.Communications.makeWebRequest()`로 위 그룹 위치 조회 API를 호출하고, 응답 성공 시 `SYNCED`, rider 없음 시 `EMPTY`, 서버 오류 시 `SERVER_ERROR`, 콜백 지연 시 `TIMEOUT`으로 저하 처리한다.
+
+MVP 단계의 그룹 ID 기본값은 `mock-hanriver`이며, 운영 단계에서는 모바일 웹앱의 그룹 생성/초대 흐름에서 발급된 그룹 ID를 설정 또는 휴대폰 bridge 메시지로 주입하는 방식으로 확장한다.
+
 `source` 후보:
 
 - `garmin-phone-bridge`
@@ -118,6 +122,7 @@ POST /v1/scl/groups/{groupId}/share-session
 - 그룹 링크는 만료 시간을 가진다.
 - 보기 전용 사용자는 위치 업로드를 하지 않는다.
 - 로그에는 정밀 좌표와 토큰을 남기지 않는다.
+- `apiBaseUrl`은 사용자/테스터가 Connect IQ 설정에서 입력하며 저장소 기본값은 빈 문자열로 유지한다.
 
 ## 로컬 검증 서버
 

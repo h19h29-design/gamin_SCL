@@ -5,16 +5,18 @@ class SettingsModel {
     var showFriends;
     var targetRiderId;
     var refreshProfile;
+    var apiBaseUrl;
 
-    function initialize(mode, friendsEnabled, targetId, refresh) {
+    function initialize(mode, friendsEnabled, targetId, refresh, apiUrl) {
         displayMode = mode;
         showFriends = friendsEnabled;
         targetRiderId = targetId;
         refreshProfile = refresh;
+        apiBaseUrl = apiUrl;
     }
 
     static function defaults() {
-        return new SettingsModel(DisplayMode.MAP, true, "rider-lee", "normal");
+        return new SettingsModel(DisplayMode.MAP, true, "rider-lee", "normal", "");
     }
 }
 
@@ -24,6 +26,7 @@ class SettingsStore {
         var friends = Application.Properties.getValue("showFriends");
         var target = Application.Properties.getValue("targetRiderId");
         var refresh = Application.Properties.getValue("refreshProfile");
+        var apiBaseUrl = Application.Properties.getValue("apiBaseUrl");
 
         if (mode == null) {
             mode = 0;
@@ -37,8 +40,11 @@ class SettingsStore {
         if (refresh == null) {
             refresh = 1;
         }
+        if (apiBaseUrl == null) {
+            apiBaseUrl = "";
+        }
 
-        return new SettingsModel(_displayModeFromValue(mode), friends, _targetFromValue(target), _refreshFromValue(refresh));
+        return new SettingsModel(_displayModeFromValue(mode), friends, _targetFromValue(target), _refreshFromValue(refresh), apiBaseUrl);
     }
 
     function save(settings) {
@@ -46,6 +52,7 @@ class SettingsStore {
         Application.Properties.setValue("showFriends", settings.showFriends);
         Application.Properties.setValue("targetRiderId", _targetToValue(settings.targetRiderId));
         Application.Properties.setValue("refreshProfile", _refreshToValue(settings.refreshProfile));
+        Application.Properties.setValue("apiBaseUrl", settings.apiBaseUrl);
     }
 
     function _displayModeFromValue(value) {

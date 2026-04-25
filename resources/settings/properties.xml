@@ -3,4 +3,5 @@
     <property id="showFriends" type="boolean">true</property>
     <property id="targetRiderId" type="number">0</property>
     <property id="refreshProfile" type="number">1</property>
+    <property id="apiBaseUrl" type="string"></property>
 </properties>

@@ -43,6 +43,9 @@
 foreach ($device in @("edge540", "edge840", "edge1040", "edge1050", "edge550", "edge850")) {
     .\scripts\run-harness.ps1 -WithSdk -Device $device
 }
+foreach ($device in @("edge540", "edge840", "edge1040", "edge1050", "edge550", "edge850")) {
+    .\scripts\run-harness.ps1 -WithSdk -Device $device
+}
 monkeydo build\garmin-scl-edge840.prg edge840
 ```
 
@@ -75,6 +78,9 @@ monkeydo build\garmin-scl-edge840.prg edge840
   - Edge 550
   - Edge 850
 - Edge 840 시뮬레이터 smoke 실행에서 신규 crash log 없음
+- Garmin API 클라이언트 골격 추가 후 1차 출시 대상 6개 기기 SDK 재빌드 성공
+- `apiBaseUrl` 설정 미입력 시 mock 데이터 fallback 유지 확인
+- 로컬 API 검증 서버 기준 모바일 웹 fetch, 보기 전용, 위치 공유, 그룹 위치 조회 검증 통과
 
 ### Fixture Coverage
 
@@ -105,3 +111,5 @@ monkeydo build\garmin-scl-edge840.prg edge840
 - `backend/server.mjs` 로컬 API와 모바일 웹 fetch 연결을 추가했다.
 - launcher icon PNG, 색상 상수, settings list backing value 문제를 실제 빌드로 확인하고 수정했다.
 - `GeoMath.normalizeBearing()`의 float `%` 런타임 crash를 시뮬레이터 로그로 확인하고 수정했다.
+- `SclApiClient`가 `Communications.makeWebRequest()`로 로컬 API 계약을 조회할 수 있는 구조를 추가했다.
+- API 요청 pending timeout, URL trailing slash 정리, 서버 오류/empty/synced 결과 매핑을 빌드로 확인했다.
