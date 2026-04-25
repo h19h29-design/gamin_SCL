@@ -23,9 +23,14 @@ module GeoMath {
     }
 
     function normalizeBearing(value) {
-        var normalized = value % 360;
+        var normalized = value;
+        while (normalized >= 360) {
+            normalized -= 360;
+        }
         if (normalized < 0) {
-            normalized += 360;
+            while (normalized < 0) {
+                normalized += 360;
+            }
         }
         return normalized;
     }

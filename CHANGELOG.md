@@ -38,6 +38,8 @@
 - Edge 840 빌드 오류를 유발한 미지원 색상 상수 교체
 - settings list 값을 숫자 backing value로 변경하고 앱 설정 매핑 추가
 - Edge 540/840/1040/1050/550/850 SDK 빌드 통과 결과 기록
+- 시뮬레이터 crash를 유발한 float bearing 정규화 로직 수정
+- Edge 840 시뮬레이터 smoke 실행에서 신규 crash log 없음 확인
 
 ### 알려진 이슈
 

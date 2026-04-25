@@ -20,6 +20,7 @@
   - Edge 840 실제 SDK 빌드 오류 수정
   - launcher icon PNG, 색상 상수, settings list backing value 수정
   - Edge 540/840/1040/1050/550/850 전체 SDK 빌드 통과 확인
+  - Edge 840 시뮬레이터 crash 로그 기반으로 bearing 정규화 오류 수정
   - 테스트 문서, 릴리스 절차, CHANGELOG, 릴리스 노트, 테스트 결과 갱신
 - 주요 파일:
   - manifest.xml
@@ -48,9 +49,10 @@
   - `.\scripts\check-sdk.ps1` 실행 결과 Connect IQ SDK 탐지 성공
   - `.\scripts\run-harness.ps1 -WithSdk -Device edge840` 통과
   - 1차 출시 대상 6개 기기 `.\scripts\run-harness.ps1 -WithSdk` 통과
+  - Edge 840 시뮬레이터 smoke 실행 후 신규 crash log 없음
   - JDK 21 탐지 성공
 - 문제/리스크:
-  - Device Simulator 수동 검증 미실행
+  - Device Simulator 수동 화면 검증 미실행
 - 다음 할 일:
   - Edge 840 Device Simulator에서 화면/설정 persistence 확인
 - 버전/배포 메모:

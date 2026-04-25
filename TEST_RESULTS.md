@@ -42,6 +42,7 @@
 foreach ($device in @("edge540", "edge840", "edge1040", "edge1050", "edge550", "edge850")) {
     .\scripts\run-harness.ps1 -WithSdk -Device $device
 }
+monkeydo build\garmin-scl-edge840.prg edge840
 ```
 
 ### 결과
@@ -66,6 +67,7 @@ foreach ($device in @("edge540", "edge840", "edge1040", "edge1050", "edge550", "
   - Edge 1050
   - Edge 550
   - Edge 850
+- Edge 840 시뮬레이터 smoke 실행에서 신규 crash log 없음
 
 ### Fixture Coverage
 
@@ -85,6 +87,7 @@ foreach ($device in @("edge540", "edge840", "edge1040", "edge1050", "edge550", "
 ### 미실행
 
 - Device Simulator 수동 화면 검증은 미실행
+- 시뮬레이터 자동 실행은 crash log 기준 smoke 수준만 확인
 
 ### 자체 리뷰 메모
 
@@ -93,3 +96,4 @@ foreach ($device in @("edge540", "edge840", "edge1040", "edge1050", "edge550", "
 - `scripts/build-ciq.ps1`로 SDK 설치 후 바로 빌드할 수 있게 준비했다.
 - `webapp/` mock 프로토타입으로 보기 전용 Team View와 위치 공유 시작/중지를 분리했다.
 - launcher icon PNG, 색상 상수, settings list backing value 문제를 실제 빌드로 확인하고 수정했다.
+- `GeoMath.normalizeBearing()`의 float `%` 런타임 crash를 시뮬레이터 로그로 확인하고 수정했다.
