@@ -38,6 +38,7 @@
 .\scripts\run-harness.ps1 -Repeat 10
 .\scripts\check-sdk.ps1
 .\scripts\resolve-ciq-env.ps1
+.\scripts\validate-api.ps1
 .\scripts\run-harness.ps1 -WithSdk -Device edge840
 foreach ($device in @("edge540", "edge840", "edge1040", "edge1050", "edge550", "edge850")) {
     .\scripts\run-harness.ps1 -WithSdk -Device $device
@@ -54,6 +55,12 @@ monkeydo build\garmin-scl-edge840.prg edge840
 - fixture 10개 검증 통과
 - 시나리오 검증 통과
 - 모바일 웹앱 정적 검증 통과
+- 로컬 API 검증 통과
+  - health
+  - view only
+  - share session
+  - location upload
+  - group locations
 - 반복 실행 3회 통과
 - 반복 실행 10회 통과
 - JDK 21 설치 및 Java 경로 탐지 성공
@@ -95,5 +102,6 @@ monkeydo build\garmin-scl-edge840.prg edge840
 - 하네스가 XML 리소스와 settings/property 계약을 직접 검사하도록 강화했다.
 - `scripts/build-ciq.ps1`로 SDK 설치 후 바로 빌드할 수 있게 준비했다.
 - `webapp/` mock 프로토타입으로 보기 전용 Team View와 위치 공유 시작/중지를 분리했다.
+- `backend/server.mjs` 로컬 API와 모바일 웹 fetch 연결을 추가했다.
 - launcher icon PNG, 색상 상수, settings list backing value 문제를 실제 빌드로 확인하고 수정했다.
 - `GeoMath.normalizeBearing()`의 float `%` 런타임 crash를 시뮬레이터 로그로 확인하고 수정했다.

@@ -18,6 +18,8 @@
 - 모바일 웹 Team View mock 프로토타입 추가
 - 모바일 웹 보기 전용/위치 공유 fixture 추가
 - 모바일 웹 정적 검증 스크립트 추가
+- 로컬 SCL API 서버 추가
+- API 검증 스크립트와 API 실행 스크립트 추가
 
 ### 변경
 
@@ -26,6 +28,7 @@
 - fixture 검증이 caseId, 중복 rider, 좌표/속도/heading/age 범위, retry 규약을 검사하도록 강화
 - `run-harness.ps1 -WithSdk`가 공통 빌드 스크립트를 사용하도록 변경
 - 요구사항과 API 계약에 Wahoo/비Garmin 사용자의 모바일 웹 참여 흐름 반영
+- 모바일 웹앱이 mock 상수 대신 로컬 API를 fetch하도록 변경
 
 ### 수정
 

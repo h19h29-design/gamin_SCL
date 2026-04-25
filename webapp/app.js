@@ -1,18 +1,19 @@
+const groupId = new URLSearchParams(window.location.search).get("group") || "mock-hanriver";
+const apiBase = new URLSearchParams(window.location.search).get("api") || window.location.origin;
+
 const group = {
   name: "Saturday Han River",
   own: { lat: 37.5665, lon: 126.9780, name: "Me" },
-  riders: [
-    { id: "rider-lee", name: "Lee", lat: 37.56672, lon: 126.97892, ageSeconds: 14, speedKph: 25.6 },
-    { id: "rider-kim", name: "Kim", lat: 37.56580, lon: 126.97770, ageSeconds: 42, speedKph: 22.9 },
-    { id: "rider-park", name: "Park", lat: 37.56720, lon: 126.98050, ageSeconds: 180, speedKph: 18.4 }
-  ]
+  riders: []
 };
 
 const state = {
   viewing: false,
   sharing: false,
   batterySaver: false,
-  lastUpdatedAt: null
+  shareSession: null,
+  lastUpdatedAt: null,
+  statusMessage: "원할 때만 팀 위치를 불러옵니다"
 };
 
 const canvas = document.querySelector("#teamCanvas");
@@ -55,6 +56,87 @@ function formatDistance(meters) {
   return `${Math.round(meters)} m`;
 }
 
+async function api(path, options = {}) {
+  const response = await fetch(`${apiBase}${path}`, {
+    headers: { "content-type": "application/json" },
+    ...options
+  });
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({ message: "요청 실패" }));
+    throw new Error(error.message || "요청 실패");
+  }
+  return response.json();
+}
+
+async function fetchTeamLocations() {
+  const data = await api(`/v1/scl/groups/${encodeURIComponent(groupId)}/viewer`);
+  group.name = data.groupName || data.groupId || group.name;
+  group.riders = data.riders || [];
+  state.lastUpdatedAt = new Date();
+  state.statusMessage = "팀 위치를 불러왔습니다";
+}
+
+function currentPosition() {
+  return new Promise((resolve) => {
+    if (!navigator.geolocation) {
+      resolve(group.own);
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => resolve({
+        lat: pos.coords.latitude,
+        lon: pos.coords.longitude,
+        accuracyMeters: pos.coords.accuracy || null
+      }),
+      () => resolve(group.own),
+      {
+        enableHighAccuracy: !state.batterySaver,
+        timeout: 5000,
+        maximumAge: state.batterySaver ? 60000 : 15000
+      }
+    );
+  });
+}
+
+async function startShareSession() {
+  const session = await api(`/v1/scl/groups/${encodeURIComponent(groupId)}/share-session`, {
+    method: "POST",
+    body: JSON.stringify({
+      displayName: "Mobile Rider",
+      durationMinutes: 180,
+      batteryMode: state.batterySaver ? "battery_saver" : "normal"
+    })
+  });
+  state.shareSession = session;
+  state.sharing = true;
+  await uploadOwnLocation();
+  state.statusMessage = "내 위치 공유 중";
+}
+
+async function uploadOwnLocation() {
+  if (!state.shareSession) return;
+  const position = await currentPosition();
+  group.own = { lat: position.lat, lon: position.lon, name: "Me" };
+  await api("/v1/scl/location-sync", {
+    method: "POST",
+    body: JSON.stringify({
+      groupId,
+      riderId: state.shareSession.riderId,
+      displayName: "Mobile Rider",
+      source: "mobile-web",
+      timestamp: new Date().toISOString(),
+      location: {
+        lat: position.lat,
+        lng: position.lon,
+        accuracyMeters: position.accuracyMeters || null,
+        speedMps: 0,
+        headingDegrees: 0
+      },
+      clientSyncId: crypto.randomUUID ? crypto.randomUUID() : `sync-${Date.now()}`
+    })
+  });
+}
+
 function drawMap() {
   const size = canvas.width;
   ctx.clearRect(0, 0, size, size);
@@ -94,8 +176,9 @@ function drawMap() {
   }
 
   group.riders.forEach((rider) => {
-    const distance = Math.min(distanceMeters(group.own, rider), 1000);
-    const angle = toRad(bearing(group.own, rider));
+    const point = { lat: rider.lat, lon: rider.lon };
+    const distance = Math.min(distanceMeters(group.own, point), 1000);
+    const angle = toRad(bearing(group.own, point));
     const x = center + Math.sin(angle) * (distance / 1000) * radius;
     const y = center - Math.cos(angle) * (distance / 1000) * radius;
     const stale = rider.ageSeconds > 120;
@@ -119,7 +202,7 @@ function renderList() {
   riderList.innerHTML = "";
 
   riders
-    .map((rider) => ({ ...rider, distance: distanceMeters(group.own, rider) }))
+    .map((rider) => ({ ...rider, distance: distanceMeters(group.own, { lat: rider.lat, lon: rider.lon }) }))
     .sort((a, b) => a.distance - b.distance)
     .forEach((rider) => {
       const stale = rider.ageSeconds > 120;
@@ -128,7 +211,7 @@ function renderList() {
         <span class="dot ${stale ? "stale" : ""}"></span>
         <div>
           <div class="rider-name">${rider.name}</div>
-          <div class="rider-meta">${stale ? "위치 오래됨" : `${rider.ageSeconds}초 전`} · ${rider.speedKph.toFixed(1)} km/h</div>
+          <div class="rider-meta">${stale ? "위치 오래됨" : `${rider.ageSeconds}초 전`} · ${((rider.speedMps || 0) * 3.6).toFixed(1)} km/h</div>
         </div>
         <div class="distance">${formatDistance(rider.distance)}</div>
       `;
@@ -140,8 +223,8 @@ function renderList() {
     item.innerHTML = `
       <span class="dot stale"></span>
       <div>
-        <div class="rider-name">보기 대기</div>
-        <div class="rider-meta">원할 때만 팀 위치를 불러옵니다</div>
+        <div class="rider-name">${state.viewing ? "팀원 없음" : "보기 대기"}</div>
+        <div class="rider-meta">${state.statusMessage}</div>
       </div>
       <div class="distance">--</div>
     `;
@@ -160,24 +243,40 @@ function render() {
   renderList();
 }
 
-viewButton.addEventListener("click", () => {
+async function withUiError(work) {
+  try {
+    await work();
+  } catch (error) {
+    state.statusMessage = error.message || "요청 실패";
+  } finally {
+    render();
+  }
+}
+
+viewButton.addEventListener("click", () => withUiError(async () => {
   state.viewing = !state.viewing;
-  state.lastUpdatedAt = state.viewing ? new Date() : state.lastUpdatedAt;
-  render();
-});
+  if (state.viewing) await fetchTeamLocations();
+}));
 
-shareButton.addEventListener("click", () => {
-  state.sharing = !state.sharing;
-  render();
-});
+shareButton.addEventListener("click", () => withUiError(async () => {
+  if (state.sharing) {
+    state.sharing = false;
+    state.shareSession = null;
+    state.statusMessage = "내 위치 공유를 중지했습니다";
+    return;
+  }
+  await startShareSession();
+  if (state.viewing) await fetchTeamLocations();
+}));
 
-refreshButton.addEventListener("click", () => {
-  if (state.viewing) state.lastUpdatedAt = new Date();
-  render();
-});
+refreshButton.addEventListener("click", () => withUiError(async () => {
+  if (state.sharing) await uploadOwnLocation();
+  if (state.viewing) await fetchTeamLocations();
+}));
 
 batteryButton.addEventListener("click", () => {
   state.batterySaver = !state.batterySaver;
+  state.statusMessage = state.batterySaver ? "배터리 절약 모드" : "일반 배터리 모드";
   render();
 });
 

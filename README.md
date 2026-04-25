@@ -30,6 +30,18 @@ PowerShell에서 실행합니다.
 .\scripts\run-harness.ps1
 ```
 
+로컬 API와 모바일 Team View 실행:
+
+```powershell
+.\scripts\start-api.ps1
+```
+
+브라우저에서 열기:
+
+```text
+http://127.0.0.1:8787/?group=mock-hanriver
+```
+
 반복 검증:
 
 ```powershell
@@ -61,6 +73,8 @@ scripts/
   run-harness.ps1 SDK 없는 검증과 선택적 SDK 빌드
 webapp/
   모바일 Team View mock 프로토타입
+backend/
+  로컬 SCL API 서버
 docs/
   요구사항, 아키텍처, API, 테스트, 릴리스 문서
 ```
@@ -75,6 +89,7 @@ docs/
 - 정상 거리 계산 시나리오 확인
 - timeout/no GPS/no target/empty 상태 재현 확인
 - 모바일 웹 보기 전용/위치 공유 fixture 확인
+- 로컬 API health/viewer/share-session/location-sync 검증
 - 비밀값 하드코딩 패턴 탐지
 
 최근 실행 결과는 [TEST_RESULTS.md](./TEST_RESULTS.md)에 기록합니다.
@@ -88,6 +103,6 @@ docs/
 - 실제 Connect IQ SDK 빌드 오류 보정
 - Garmin Device Simulator에서 Edge 840 기준 화면 확인
 - Edge 1050/550/850 대형 화면 메트릭 보정
-- 모바일 웹앱을 실제 backend API client로 교체
+- 모바일 웹앱을 운영 backend API client로 교체
 - 휴대폰 bridge와 실제 backend API 계약 확정
 - 2차 출시에서 Edge 530/830/1030/130 계열 대응 검토

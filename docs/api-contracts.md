@@ -118,3 +118,25 @@ POST /v1/scl/groups/{groupId}/share-session
 - 그룹 링크는 만료 시간을 가진다.
 - 보기 전용 사용자는 위치 업로드를 하지 않는다.
 - 로그에는 정밀 좌표와 토큰을 남기지 않는다.
+
+## 로컬 검증 서버
+
+현재 MVP는 Node 내장 모듈만 사용하는 로컬 API 서버를 포함한다.
+
+```powershell
+.\scripts\start-api.ps1
+```
+
+검증되는 엔드포인트:
+
+- `GET /health`
+- `GET /v1/scl/groups/mock-hanriver/viewer`
+- `POST /v1/scl/groups/mock-hanriver/share-session`
+- `POST /v1/scl/location-sync`
+- `GET /v1/scl/groups/mock-hanriver/locations`
+
+자동 검증:
+
+```powershell
+.\scripts\validate-api.ps1
+```

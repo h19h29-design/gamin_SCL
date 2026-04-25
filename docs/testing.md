@@ -26,6 +26,7 @@ PowerShell에서 실행한다.
 - 정상 흐름 거리 계산
 - timeout/no GPS/no target/empty 상태
 - 모바일 웹 보기 전용/위치 공유 흐름
+- 로컬 API health/viewer/share-session/location-sync 흐름
 - 비밀값 하드코딩 패턴
 
 ## Fixture Matrix

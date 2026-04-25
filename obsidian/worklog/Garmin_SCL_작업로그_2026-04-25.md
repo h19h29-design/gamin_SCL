@@ -16,6 +16,9 @@
   - Java/SDK 경로 자동 탐지 스크립트와 빌드 스크립트 추가
   - 모바일 웹 Team View mock 프로토타입 추가
   - 모바일 웹 보기 전용/위치 공유 fixture 추가
+  - 로컬 SCL API 서버 추가
+  - 모바일 웹앱을 로컬 API fetch 흐름으로 연결
+  - API 검증 스크립트와 실행 스크립트 추가
   - 요구사항/아키텍처/API 문서에 Wahoo/비Garmin 사용자 흐름 반영
   - Edge 840 실제 SDK 빌드 오류 수정
   - launcher icon PNG, 색상 상수, settings list backing value 수정
@@ -36,6 +39,9 @@
   - webapp/styles.css
   - webapp/app.js
   - scripts/validate-webapp.ps1
+  - scripts/validate-api.ps1
+  - scripts/start-api.ps1
+  - backend/server.mjs
   - fixtures/mobile-web/*.json
   - fixtures/group-location/*.json
   - docs/testing.md
@@ -46,6 +52,8 @@
   - `.\scripts\run-harness.ps1` 통과
   - `.\scripts\run-harness.ps1 -Repeat 10` 통과
   - `.\scripts\validate-webapp.ps1` 통과
+  - `.\scripts\validate-api.ps1` 통과
+  - `.\scripts\run-harness.ps1 -WithSdk -Device edge840` 통과
   - `.\scripts\check-sdk.ps1` 실행 결과 Connect IQ SDK 탐지 성공
   - `.\scripts\run-harness.ps1 -WithSdk -Device edge840` 통과
   - 1차 출시 대상 6개 기기 `.\scripts\run-harness.ps1 -WithSdk` 통과
